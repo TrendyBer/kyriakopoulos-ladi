@@ -142,8 +142,17 @@
 
   footer.site{padding:28px 24px;text-align:center;color:var(--muted-2);font-size:14px}
   footer.site a{display:inline-block;padding:12px 4px}
+  .privacy-note{grid-column:1/-1;margin:0;font-size:14px;line-height:1.5;color:#C9C3AC}
+  .call-bar{display:none}
 
   @media (max-width:640px){
+    .call-bar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(246,241,228,.96);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);transition:transform .25s ease}
+    .call-bar.hidden{transform:translateY(calc(100% + 24px));visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+    .call-bar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;white-space:nowrap}
+    .call-bar-main{flex:1;background:var(--olive);color:var(--cream)}
+    .call-bar-main:hover{color:var(--cream)}
+    .call-bar-alt{padding:0 14px;border:1.5px solid var(--olive);color:var(--olive);font-size:14px}
+    body{padding-bottom:84px}
     .hero{padding-top:24px;gap:32px}
     .hero-img{height:520px}
     .story{padding-top:64px;padding-bottom:64px}
@@ -273,7 +282,7 @@
   <section class="steps wrap">
     <h2>Τρία βήματα, χωρίς <span style="white-space:nowrap">e-shop</span></h2>
     <div class="step-grid">
-      <div><div class="step-num">1</div><h3>Γράψτε ή καλέστε</h3><p>Συμπληρώστε τη φόρμα ή πάρτε με τηλέφωνο. Απαντώ όλες τις ώρες.</p></div>
+      <div><div class="step-num">1</div><h3>Γράψτε ή καλέστε</h3><p>Συμπληρώστε τη φόρμα ή πάρτε με τηλέφωνο. Απαντώ γρήγορα.</p></div>
       <div><div class="step-num">2</div><h3>Τα λέμε</h3><p>Συμφωνούμε πόσα δοχεία θέλετε, πότε και πού.</p></div>
       <div><div class="step-num">3</div><h3>Στην πόρτα σας</h3><p>Το φέρνω ο ίδιος. Πληρώνετε μετρητά ή με μεταφορά και παίρνετε απόδειξη.</p></div>
     </div>
@@ -291,7 +300,7 @@
     <div class="wrap">
       <div class="contact-intro">
         <h2>Γράψτε μου.<br><em>Σας καλώ εγώ.</em></h2>
-        <p>Ή πάρτε με απευθείας. Απαντώ όλες τις ώρες.</p>
+        <p>Ή πάρτε με απευθείας. Απαντώ γρήγορα.</p>
         <a class="big-phone" href="tel:+306975995497">697 599 5497</a>
         <div class="pill-links">
           <a href="https://wa.me/306975995497" target="_blank" rel="noopener">WhatsApp</a>
@@ -320,14 +329,36 @@
         </div>
         <button type="submit">Στείλτε — θα σας καλέσω</button>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        <p class="privacy-note">Τα στοιχεία σας χρησιμοποιούνται μόνο για να σας καλέσω για την παραγγελία σας. Δεν τα δίνω σε κανέναν.</p>
       </form>
     </div>
   </section>
 </main>
 
+<div class="call-bar" id="call-bar">
+  <a class="call-bar-main" href="tel:+306975995497">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+    Καλέστε 697 599 5497
+  </a>
+  <a class="call-bar-alt" href="https://wa.me/306975995497" target="_blank" rel="noopener" aria-label="Μήνυμα στο WhatsApp">WhatsApp</a>
+</div>
+
 <footer class="site"><img src="/logo-full.svg" width="220" height="122" alt="Κυριακόπουλος · Αργολίδα · Αγουρέλαιο" loading="lazy" style="margin:0 auto 14px"><br>Ελαιόλαδο από την οικογένεια Κυριακόπουλου · Αργολίδα → Αθήνα · <a href="tel:+306975995497">697 599 5497</a></footer>
 
 <script>
+(function () {
+  var bar = document.getElementById('call-bar');
+  var hero = document.querySelector('.hero .actions');
+  var contact = document.getElementById('forma');
+  if (!bar || !('IntersectionObserver' in window)) return;
+  var seen = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { seen[e.target.id || 'hero'] = e.isIntersecting; });
+    bar.classList.toggle('hidden', !!(seen.hero || seen.forma));
+  });
+  if (hero) io.observe(hero);
+  if (contact) io.observe(contact);
+})();
 (function () {
   var v = document.getElementById('hero-video');
   if (v && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
