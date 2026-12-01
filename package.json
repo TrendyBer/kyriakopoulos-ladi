@@ -1,0 +1,13 @@
+{
+  "name": "kyriakopoulos-ladi",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Σελίδα για το ελαιόλαδο της οικογένειας Κυριακόπουλου",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
