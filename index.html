@@ -7,10 +7,11 @@
 <meta name="description" content="Εξαιρετικό παρθένο αγουρέλαιο από την οικογένεια Κυριακόπουλου στην Αργολίδα. Δοχείο 5 λίτρων 30 €. Παράδοση από τον ίδιο τον παραγωγό σε όλη την Αθήνα. Τηλ. 697 599 5497.">
 <meta name="theme-color" content="#2F3B1F">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="el_GR">
 <meta property="og:title" content="Ελαιόλαδο Κυριακόπουλου · Το λάδι του χωριού σας">
-<meta property="og:image" content="https://kyriakopoulos-ladi.vercel.app/foto-kladi.jpg">
+<meta property="og:image" content="https://kyriakopoulos-ladi.vercel.app/logo-og.png">
 <link rel="preload" as="image" href="/video-poster.jpg">
 <meta property="og:description" content="Αγουρέλαιο από την Αργολίδα. Δοχείο 5 λίτρων 30 €, παράδοση σε όλη την Αθήνα.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,8 +55,9 @@
   .topbar{background:var(--olive);color:#EFE6CC;text-align:center;padding:10px 16px;font-size:14px;font-weight:500}
   header.site{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px}
   .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
-  .brand-name{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:.14em;color:var(--olive);line-height:1}
-  .brand-sub{font-size:13px;color:var(--muted-2);margin-top:4px}
+  .brand-mark{width:70px;height:56px;flex:none}
+  .brand-name{font-family:var(--serif);font-size:30px;font-weight:500;letter-spacing:.14em;color:#1E2418;line-height:1}
+  .brand-sub{font-size:12px;font-weight:600;letter-spacing:.3em;color:#5B6B35;margin-top:8px}
 
   .hero{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:48px;padding-bottom:72px}
   .hero-text{flex:1 1 460px;min-width:0}
@@ -111,8 +113,8 @@
 
   .faq{max-width:760px;margin:0 auto;padding:0 24px 88px}
   .faq h2{font-size:38px;margin-bottom:20px}
-  .faq details{border-bottom:1px solid var(--line);padding:18px 0}
-  .faq summary{font-weight:600;font-size:18px;cursor:pointer;min-height:28px}
+  .faq details{border-bottom:1px solid var(--line);padding:8px 0}
+  .faq summary{font-weight:600;font-size:18px;cursor:pointer;min-height:44px;padding:10px 0;display:list-item}
   .faq details p{margin:12px 0 0;color:var(--muted)}
 
   .contact{background:var(--olive);color:var(--cream);padding:88px 0}
@@ -121,7 +123,7 @@
   .contact h2{color:var(--cream);font-size:clamp(38px,4.6vw,50px);line-height:1.05;margin-bottom:18px}
   .contact h2 em{color:var(--gold-light)}
   .contact-intro p{color:#DCD6C2;margin:0 0 28px}
-  .big-phone{font-family:var(--serif);font-size:40px;color:var(--cream);text-decoration:none}
+  .big-phone{font-family:var(--serif);font-size:40px;color:var(--cream);text-decoration:none;display:inline-block;min-height:48px;line-height:48px}
   .big-phone:hover{color:var(--gold-light)}
   .pill-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
   .pill-links a{color:var(--cream);border:1.5px solid #8C9A6E;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
@@ -139,6 +141,7 @@
   .form-status.ok{color:var(--gold-light)} .form-status.err{color:#F3B9A6}
 
   footer.site{padding:28px 24px;text-align:center;color:var(--muted-2);font-size:14px}
+  footer.site a{display:inline-block;padding:12px 4px}
 
   @media (max-width:640px){
     .hero{padding-top:24px;gap:32px}
@@ -147,7 +150,10 @@
     .story-img{height:420px}
     .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
     .gallery-sec{padding-bottom:64px}
-    .brand-name{font-size:21px}
+    .brand-name{font-size:22px;letter-spacing:.1em}
+    .brand-sub{font-size:10.5px;letter-spacing:.22em;margin-top:6px}
+    .brand-mark{width:56px;height:45px}
+    .brand{gap:10px}
     .actions .btn{flex:1 1 100%}
     form.contact-form{grid-template-columns:1fr}
     .big-phone{font-size:32px}
@@ -159,15 +165,11 @@
 <div class="topbar">Νέα σοδειά · Αγουρέλαιο 2026 · Παράδοση σε όλη την Αθήνα</div>
 
 <header class="site wrap">
-  <a class="brand" href="/" aria-label="Ελαιόλαδο Κυριακόπουλου, αρχική">
-    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <circle cx="24" cy="24" r="22.5" stroke="#2F3B1F" stroke-width="1.5"/>
-      <path d="M17 13v22M17 24l11-11M20.5 20.5L30 35" stroke="#2F3B1F" stroke-width="2" stroke-linecap="round"/>
-      <path d="M31 12c3 1 4.5 3.5 4 6.5-3-.5-4.8-2.8-4-6.5z" fill="#8A6A1F"/>
-    </svg>
+  <a class="brand" href="/" aria-label="Κυριακόπουλος · Αργολίδα · Αγουρέλαιο, αρχική">
+    <img class="brand-mark" src="/logo-mark.svg" width="70" height="56" alt="">
     <span>
       <span class="brand-name" style="display:block">ΚΥΡΙΑΚΟΠΟΥΛΟΣ</span>
-      <span class="brand-sub" style="display:block">Ελαιόλαδο από την οικογένεια Κυριακόπουλου · Αργολίδα</span>
+      <span class="brand-sub" style="display:block">ΑΡΓΟΛΙΔΑ · ΑΓΟΥΡΕΛΑΙΟ</span>
     </span>
   </a>
   <a class="btn btn-solid" href="tel:+306975995497">
@@ -323,7 +325,7 @@
   </section>
 </main>
 
-<footer class="site">ΚΥΡΙΑΚΟΠΟΥΛΟΣ · Ελαιόλαδο από την οικογένεια Κυριακόπουλου · Αργολίδα → Αθήνα · <a href="tel:+306975995497">697 599 5497</a></footer>
+<footer class="site"><img src="/logo-full.svg" width="220" height="122" alt="Κυριακόπουλος · Αργολίδα · Αγουρέλαιο" loading="lazy" style="margin:0 auto 14px"><br>Ελαιόλαδο από την οικογένεια Κυριακόπουλου · Αργολίδα → Αθήνα · <a href="tel:+306975995497">697 599 5497</a></footer>
 
 <script>
 (function () {
