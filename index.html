@@ -11,6 +11,7 @@
 <meta property="og:locale" content="el_GR">
 <meta property="og:title" content="Ελαιόλαδο Κυριακόπουλου · Το λάδι του χωριού σας">
 <meta property="og:image" content="https://kyriakopoulos-ladi.vercel.app/foto-kladi.jpg">
+<link rel="preload" as="image" href="/video-poster.jpg">
 <meta property="og:description" content="Αγουρέλαιο από την Αργολίδα. Δοχείο 5 λίτρων 30 €, παράδοση σε όλη την Αθήνα.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,7 +67,7 @@
   .actions{display:flex;flex-wrap:wrap;gap:12px}
   .msg-links{display:flex;flex-wrap:wrap;gap:20px;margin-top:10px;font-size:15px;font-weight:600}
   .msg-links a{min-height:44px;display:inline-flex;align-items:center}
-  .hero-img{flex:1 1 380px;min-width:0;width:100%;height:560px;object-fit:cover;object-position:center 40%;border-radius:4px}
+  .hero-img{flex:1 1 380px;min-width:0;width:100%;height:640px;object-fit:cover;object-position:center 30%;border-radius:4px;background:var(--photo);display:block}
 
   .trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--cream-2)}
   .trust .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;padding-top:28px;padding-bottom:28px}
@@ -80,6 +81,9 @@
   .gallery-sec{padding:0 0 96px}
   .gallery-sec h2{margin:14px 0 32px}
   .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .harvest{margin:12px 0 0}
+  .harvest img{width:100%;height:auto;aspect-ratio:1400/715;object-fit:cover;border-radius:4px;display:block;background:var(--photo)}
+  .harvest figcaption{margin-top:10px;color:var(--muted-2);font-size:15px}
   .gallery img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:4px;background:var(--photo)}
   .story-text{flex:1 1 440px;min-width:0}
   .story h2{margin:14px 0 20px}
@@ -138,7 +142,7 @@
 
   @media (max-width:640px){
     .hero{padding-top:24px;gap:32px}
-    .hero-img{height:380px}
+    .hero-img{height:520px}
     .story{padding-top:64px;padding-bottom:64px}
     .story-img{height:420px}
     .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -188,7 +192,7 @@
         <a href="viber://chat?number=%2B306975995497">Μήνυμα στο Viber</a>
       </div>
     </div>
-    <img class="hero-img" src="/foto-kladi.jpg" width="933" height="1400" alt="Κλαδί ελιάς στον ελαιώνα της οικογένειας Κυριακόπουλου, με τα βουνά της Αργολίδας πίσω" fetchpriority="high">
+    <video class="hero-img" id="hero-video" src="/video-xorafi.mp4" poster="/video-poster.jpg" width="720" height="1280" autoplay muted loop playsinline preload="auto" aria-label="Ο παραγωγός φροντίζει νεαρό ελαιόδεντρο την ώρα που ανατέλλει ο ήλιος"></video>
   </section>
 
   <section class="trust" aria-label="Γιατί να μας εμπιστευτείτε">
@@ -213,7 +217,7 @@
   </section>
 
   <section class="story wrap">
-    <img class="story-img" src="/foto-paragogos.jpg" width="674" height="1200" alt="Ο παραγωγός φυτεύει νέο ελαιόδεντρο την ώρα που ανατέλλει ο ήλιος" loading="lazy">
+    <img class="story-img" src="/foto-gerikodentro.jpg" width="667" height="1000" alt="Γέρικη ελιά με χοντρό κορμό στον ελαιώνα της οικογένειας" loading="lazy">
     <div class="story-text">
       <div class="eyebrow">Η οικογένεια</div>
       <h2>Δεν έχουμε ετικέτα για να σας πείσουμε. Έχουμε το όνομά μας.</h2>
@@ -228,13 +232,17 @@
       <div class="eyebrow">Αργολίδα</div>
       <h2 id="gallery-title">Από τα χωράφια μας</h2>
       <div class="gallery">
-        <img src="/foto-gerikodentro.jpg" width="667" height="1000" alt="Γέρικη ελιά με χοντρό κορμό" loading="lazy">
+        <img src="/foto-kladi.jpg" width="933" height="1400" alt="Ανθισμένο κλαδί ελιάς με τα βουνά της Αργολίδας πίσω" loading="lazy">
         <img src="/foto-seires.jpg" width="1000" height="667" alt="Σειρές από ελαιόδεντρα στον ελαιώνα" loading="lazy">
         <img src="/foto-dentro.jpg" width="750" height="1000" alt="Μεγάλο ελαιόδεντρο κάτω από καθαρό ουρανό" loading="lazy">
         <img src="/foto-lofoi.jpg" width="667" height="1000" alt="Ελαιώνας με τους λόφους της Αργολίδας" loading="lazy">
         <img src="/foto-ouranos.jpg" width="750" height="1000" alt="Ελιά στον γαλάζιο ουρανό" loading="lazy">
         <img src="/foto-gantia.jpg" width="750" height="1000" alt="Χέρι με γάντι εργασίας φροντίζει νεαρό ελαιόδεντρο" loading="lazy">
       </div>
+      <figure class="harvest">
+        <img src="/foto-mazema.jpg" width="1400" height="715" alt="Μάζεμα ελιάς: τα δίχτυα απλωμένα κάτω από τα δέντρα και οι ελιές πάνω τους" loading="lazy">
+        <figcaption>Το μάζεμα: δίχτυα κάτω από τα δέντρα και οι πράσινες ελιές πάνω τους.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -319,6 +327,12 @@
 <footer class="site">ΚΥΡΙΑΚΟΠΟΥΛΟΣ · Ελαιόλαδο από την οικογένεια Κυριακόπουλου · Αργολίδα → Αθήνα · <a href="tel:+306975995497">697 599 5497</a></footer>
 
 <script>
+(function () {
+  var v = document.getElementById('hero-video');
+  if (v && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    v.removeAttribute('autoplay'); v.pause();
+  }
+})();
 (function () {
   var form = document.getElementById('contact-form');
   var status = document.getElementById('form-status');
