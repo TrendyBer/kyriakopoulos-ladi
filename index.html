@@ -688,9 +688,12 @@ document.addEventListener('click', function (e) {
 (function () {
   var btn = document.getElementById('more-photos');
   btn.addEventListener('click', function () {
-    document.querySelectorAll('[data-more]').forEach(function (img) { img.hidden = false; });
-    btn.hidden = true;
-    btn.setAttribute('aria-expanded', 'true');
+    var open = btn.getAttribute('aria-expanded') !== 'true';
+    document.querySelectorAll('[data-more]').forEach(function (img) { img.hidden = !open; });
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? 'Λιγότερες φωτογραφίες' : 'Δείτε περισσότερες φωτογραφίες';
+    // Όταν μαζεύει, γυρνάμε στην αρχή της ενότητας για να μη χαθεί ο επισκέπτης.
+    if (!open) document.getElementById('gallery-title').scrollIntoView({ block: 'start' });
   });
 })();
 
