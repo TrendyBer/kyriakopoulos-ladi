@@ -3,31 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ελαιόλαδο Κυριακόπουλου · Αγουρέλαιο από την Αργολίδα, στην πόρτα σας στην Αθήνα</title>
-<meta name="description" content="Εξαιρετικό παρθένο αγουρέλαιο από την οικογένεια Κυριακόπουλου στην Αργολίδα. Δοχείο 5 λίτρων 30 €. Παράδοση από τον ίδιο τον παραγωγό σε όλη την Αθήνα. Τηλ. 697 599 5497.">
+<title>Ελαιόλαδο από Παραγωγό στην Αθήνα | Κυριακόπουλος</title>
+<meta name="description" content="Οικογενειακό αγουρέλαιο από την Αργολίδα. Δοχείο 5 λίτρων 30 €. Απευθείας από τον παραγωγό, με δωρεάν παράδοση στην Αθήνα από 2 δοχεία. Τηλ. 697 599 5497.">
+<link rel="canonical" href="https://kyriakopoulos-ladi.vercel.app/">
 <meta name="theme-color" content="#2F3B1F">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="el_GR">
+<meta property="og:url" content="https://kyriakopoulos-ladi.vercel.app/">
 <meta property="og:title" content="Ελαιόλαδο Κυριακόπουλου · Το λάδι του χωριού σας">
+<meta property="og:description" content="Οικογενειακό αγουρέλαιο από την Αργολίδα. Δοχείο 5 λίτρων 30 €, δωρεάν παράδοση στην Αθήνα από 2 δοχεία.">
+<!-- Όταν έχεις φωτογραφία του δοχείου, βάλε εδώ τη διεύθυνσή της (π.χ. /foto-doxeio.jpg) για να φαίνεται όταν στέλνεις το link. -->
 <meta property="og:image" content="https://kyriakopoulos-ladi.vercel.app/logo-og.png">
-<link rel="preload" as="image" href="/video-poster.jpg">
-<meta property="og:description" content="Αγουρέλαιο από την Αργολίδα. Δοχείο 5 λίτρων 30 €, παράδοση σε όλη την Αθήνα.">
+<link rel="preload" as="image" href="/video-poster.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Commissioner:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Ελαιόλαδο Κυριακόπουλου",
-  "description": "Εξαιρετικό παρθένο αγουρέλαιο από την Αργολίδα, με παράδοση σε όλη την Αθήνα.",
-  "telephone": "+306975995497",
-  "areaServed": "Αθήνα",
-  "priceRange": "30 € / 5 λίτρα",
-  "paymentAccepted": "Μετρητά, Τραπεζική μεταφορά"
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://kyriakopoulos-ladi.vercel.app/#business",
+      "name": "Ελαιόλαδο Κυριακόπουλου",
+      "description": "Οικογενειακό αγουρέλαιο από την Αργολίδα, απευθείας από τον παραγωγό, με παράδοση στην Αθήνα.",
+      "url": "https://kyriakopoulos-ladi.vercel.app/",
+      "telephone": "+306975995497",
+      "areaServed": "Αθήνα",
+      "priceRange": "30 € / 5 λίτρα",
+      "paymentAccepted": "Μετρητά, Τραπεζική μεταφορά"
+    },
+    {
+      "@type": "Product",
+      "name": "Αγουρέλαιο Κυριακόπουλου, δοχείο 5 λίτρων",
+      "description": "Αγουρέλαιο από τις ποικιλίες Μανάκι και Κορωνέικη, σοδειά 2026, από οικογενειακούς ελαιώνες στην Αργολίδα.",
+      "brand": { "@type": "Brand", "name": "Κυριακόπουλος" },
+      "offers": {
+        "@type": "Offer",
+        "price": "30.00",
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock",
+        "seller": { "@id": "https://kyriakopoulos-ladi.vercel.app/#business" }
+      }
+    }
+  ]
 }
+</script>
+<script>
+// Φωτογραφίες προϊόντος: εμφανίζονται μόνο αν υπάρχουν τα αρχεία.
+function showPhoto(img) { img.parentNode.hidden = false; img.closest('.product-photos').hidden = false; }
 </script>
 <style>
   :root{
@@ -35,318 +61,618 @@
     --olive:#2F3B1F; --olive-dark:#1C2412; --leaf:#5E6B3A; --gold:#6E5418; --gold-2:#8A6A1F; --gold-light:#E2C77E;
     --ink:#2B2A22; --muted:#4A4838; --muted-2:#5C5641;
     --serif:'EB Garamond', Georgia, serif; --sans:Commissioner, system-ui, sans-serif;
+    --sec:64px;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
   a{color:var(--olive)} a:hover{color:var(--olive-dark)}
   img{max-width:100%;display:block}
+  [hidden]{display:none!important}
   .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-  .serif{font-family:var(--serif)}
   .eyebrow{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--leaf);font-weight:700}
   h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--olive);margin:0}
-  h2{font-size:clamp(34px,4.2vw,46px);line-height:1.08}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:14px 26px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--olive);cursor:pointer;font:inherit;font-weight:600}
+  h2{font-size:clamp(32px,4vw,44px);line-height:1.1}
+  .sec-head{margin-bottom:32px}
+  .sec-head h2{margin-top:10px}
+  .sec-head p{color:var(--muted);margin:12px 0 0;max-width:640px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:14px 26px;border-radius:999px;text-decoration:none;border:1.5px solid var(--olive);cursor:pointer;font:inherit;font-weight:600}
   .btn-solid{background:var(--olive);color:var(--cream)} .btn-solid:hover{background:var(--olive-dark);color:var(--cream)}
   .btn-line{background:transparent;color:var(--olive)}
-  .photo{background:var(--photo);border-radius:4px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted-2);padding:24px;overflow:hidden}
-  .photo img{width:100%;height:100%;object-fit:cover}
 
   .topbar{background:var(--olive);color:#EFE6CC;text-align:center;padding:10px 16px;font-size:14px;font-weight:500}
-  header.site{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px}
+  header.site{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px}
   .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
   .brand-mark{width:70px;height:56px;flex:none}
-  .brand-name{font-family:var(--serif);font-size:30px;font-weight:500;letter-spacing:.14em;color:#1E2418;line-height:1}
-  .brand-sub{font-size:12px;font-weight:600;letter-spacing:.3em;color:#5B6B35;margin-top:8px}
+  .brand-name{font-family:var(--serif);font-size:30px;font-weight:500;letter-spacing:.14em;color:#1E2418;line-height:1;display:block}
+  .brand-sub{font-size:12px;font-weight:600;letter-spacing:.3em;color:#5B6B35;margin-top:8px;display:block}
 
-  .hero{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:48px;padding-bottom:72px}
+  /* Hero */
+  .hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:32px;padding-bottom:var(--sec)}
   .hero-text{flex:1 1 460px;min-width:0}
-  .hero h1{font-size:clamp(40px,5.6vw,76px);line-height:1.02;margin:18px 0 22px}
+  .hero h1{font-size:clamp(36px,4.6vw,60px);line-height:1.04;margin:14px 0 18px}
   .hero h1 em{color:var(--gold)}
-  .hero p.lead{font-size:19px;color:var(--muted);margin:0 0 28px;max-width:540px}
-  .price-chip{display:inline-flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:14px 20px;border:1.5px solid #C9BC98;border-radius:6px;background:var(--cream-2);margin-bottom:28px}
-  .price-chip .price-free{flex-basis:100%;font-size:15px;color:var(--olive)}
+  .hero p.lead{font-size:19px;color:var(--muted);margin:0 0 24px;max-width:540px}
+  .price-chip{display:inline-flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:14px 20px;border:1.5px solid #C9BC98;border-radius:6px;background:var(--cream-2);margin-bottom:24px}
   .price-chip b{font-family:var(--serif);font-weight:400;font-size:34px;color:var(--olive);line-height:1}
+  .price-chip .price-free{flex-basis:100%;font-size:15px;color:var(--olive)}
   .actions{display:flex;flex-wrap:wrap;gap:12px}
   .msg-links{display:flex;flex-wrap:wrap;gap:20px;margin-top:10px;font-size:15px;font-weight:600}
   .msg-links a{min-height:44px;display:inline-flex;align-items:center}
-  .hero-img{flex:1 1 380px;min-width:0;width:100%;height:640px;object-fit:cover;object-position:center 30%;border-radius:4px;background:var(--photo);display:block}
+  .hero-media{flex:1 1 380px;min-width:0;width:100%;height:560px;object-fit:cover;object-position:center 30%;border-radius:4px;background:var(--photo);display:block}
 
+  /* Trust bar */
   .trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--cream-2)}
-  .trust .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;padding-top:28px;padding-bottom:28px}
+  .trust .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;padding-top:24px;padding-bottom:24px}
   .trust-item{display:flex;gap:12px;align-items:flex-start}
   .trust-item svg{flex:none}
   .trust-item strong{display:block}
   .trust-item span{color:var(--muted-2);font-size:15px}
 
-  .story{display:flex;flex-wrap:wrap-reverse;gap:56px;align-items:center;padding-top:96px;padding-bottom:96px}
-  .story-img{flex:1 1 360px;min-width:0;width:100%;height:520px;object-fit:cover;object-position:center 55%;border-radius:4px}
-  .gallery-sec{padding:0 0 96px}
-  .gallery-sec h2{margin:14px 0 32px}
-  .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  .harvest{margin:12px 0 0}
-  .harvest img{width:100%;height:auto;aspect-ratio:1400/715;object-fit:cover;border-radius:4px;display:block;background:var(--photo)}
-  .harvest figcaption{margin-top:10px;color:var(--muted-2);font-size:15px}
-  .gallery img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:4px;background:var(--photo)}
-  .story-text{flex:1 1 440px;min-width:0}
-  .story h2{margin:14px 0 20px}
-  .story p{font-size:18px;line-height:1.7;color:var(--muted);margin:0 0 16px}
-  .signature{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold);margin-top:24px}
+  /* Γιατί */
+  .why{padding-top:var(--sec);padding-bottom:var(--sec)}
+  .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+  .why-card{background:var(--cream-2);border:1px solid var(--line);border-radius:6px;padding:24px}
+  .why-card h3{font-size:23px;font-weight:600;margin-bottom:8px}
+  .why-card p{margin:0;color:var(--muted)}
 
-  .product{background:var(--sand);padding:88px 0}
-  .product .wrap{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
-  .specs{flex:1 1 420px;min-width:0}
-  .specs h2{margin-bottom:24px}
-  .spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
+  /* Προϊόν + ποσότητες */
+  .product{background:var(--sand);padding:var(--sec) 0}
+  .product-top{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+  .product-text{flex:1 1 440px;min-width:0}
+  .product-text p{color:var(--muted);margin:0 0 14px}
+  .spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px;margin-top:24px}
   .spec-grid small{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
-  .spec-grid b{display:block;font-size:19px;font-weight:600;margin-top:4px}
-  .price-card{flex:1 1 340px;min-width:0;background:var(--cream);padding:40px 32px;border-radius:6px;text-align:center}
-  .price-card .size{font-family:var(--serif);font-size:64px;line-height:1;color:var(--olive);margin-top:8px}
-  .price-card .price{font-family:var(--serif);font-size:40px;color:var(--gold);margin-top:12px}
-  .price-card .btn{width:100%;margin-top:24px}
+  .spec-grid b{display:block;font-size:18px;font-weight:600;margin-top:2px}
+  .product-photos{flex:1 1 360px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .product-photos figure{margin:0}
+  .product-photos img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;background:var(--photo)}
+  .qty{margin-top:48px}
+  .qty h3{font-size:30px;margin:8px 0 20px}
+  .qty-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .qty-card{background:var(--cream);border:1.5px solid var(--line);border-radius:8px;padding:26px 22px;text-align:center;display:flex;flex-direction:column}
+  .qty-card.lead-opt{border-color:var(--olive);box-shadow:0 0 0 1px var(--olive)}
+  .qty-card .cans{font-weight:600;color:var(--muted-2)}
+  .qty-card .liters{font-family:var(--serif);font-size:42px;line-height:1.1;color:var(--olive);margin-top:4px}
+  .qty-card .total{font-family:var(--serif);font-size:34px;color:var(--gold)}
+  .qty-card .per{color:var(--muted);font-size:15px}
+  .qty-card .deliv{margin:12px 0 18px;font-weight:600;color:var(--olive)}
+  .qty-card .deliv.soft{font-weight:500;color:var(--muted-2)}
+  .qty-card .btn{margin-top:auto;width:100%}
+  .qty-note{margin:16px 0 0;color:var(--muted);font-size:15px}
 
-  .steps{padding-top:88px;padding-bottom:88px}
-  .steps h2{text-align:center;margin-bottom:40px}
-  .step-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px;text-align:center}
-  .step-num{font-family:var(--serif);font-size:52px;color:var(--gold-2);line-height:1}
-  .step-grid h3{font-weight:600;font-size:24px;margin:10px 0 6px}
+  /* Οικογένεια */
+  .story{display:flex;flex-wrap:wrap-reverse;gap:48px;align-items:center;padding-top:var(--sec);padding-bottom:var(--sec)}
+  .story-img{flex:1 1 340px;min-width:0;width:100%;height:520px;object-fit:cover;object-position:center 60%;border-radius:4px;background:var(--photo)}
+  .story-text{flex:1 1 440px;min-width:0}
+  .story h2{margin:12px 0 18px}
+  .story p{font-size:18px;line-height:1.7;color:var(--muted);margin:0 0 14px}
+  .signature{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold);margin-top:20px}
+
+  /* Ποιότητα */
+  .quality{background:var(--cream-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:var(--sec) 0}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin:0;border-top:1px solid var(--line)}
+  .facts div{padding:16px 0;border-bottom:1px solid var(--line);padding-right:16px}
+  .facts dt{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
+  .facts dd{margin:4px 0 0;font-weight:600;font-size:18px}
+
+  /* Φωτογραφίες */
+  .gallery-sec{padding:var(--sec) 0}
+  .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .gallery img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:4px;background:var(--photo)}
+  .more-photos{margin-top:20px}
+
+  /* Σοδειά */
+  .harvest-band{background:var(--olive);color:var(--cream);padding:var(--sec) 0;text-align:center}
+  .harvest-band .eyebrow{color:var(--gold-light)}
+  .harvest-band h2{color:var(--cream);margin:12px auto 16px;max-width:760px}
+  .harvest-band p{color:#DCD6C2;max-width:620px;margin:0 auto 12px}
+  .harvest-band .big{font-family:var(--serif);font-size:clamp(44px,6vw,64px);color:var(--gold-light);line-height:1.1;margin:8px 0 12px}
+  .harvest-band .btn{margin-top:16px;background:var(--gold-light);color:var(--olive);border-color:var(--gold-light)}
+  .harvest-band .btn:hover{background:#EDD594;color:var(--olive)}
+
+  /* Αξιολογήσεις */
+  .reviews{padding-top:var(--sec);padding-bottom:var(--sec)}
+  .review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:28px}
+  .review{background:var(--cream-2);border:1px solid var(--line);border-radius:6px;padding:22px;margin:0}
+  .review .stars{color:var(--gold-2);font-size:20px;letter-spacing:2px}
+  .review blockquote{margin:10px 0 12px;white-space:pre-line;color:var(--ink)}
+  .review figcaption{color:var(--muted-2);font-size:15px}
+  .review figcaption b{color:var(--ink)}
+  .review-note{color:var(--muted-2);font-size:14px;margin:0 0 20px}
+  .review-invite{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;background:var(--cream-2);border:1px dashed #C9BC98;border-radius:8px;padding:22px 24px}
+  .review-invite h3{font-size:26px}
+  .review-invite p{margin:4px 0 0;color:var(--muted)}
+  form.review-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px;background:var(--cream-2);border:1px solid var(--line);border-radius:8px;padding:24px}
+  .review-form label{display:flex;flex-direction:column;gap:6px;font-weight:500}
+  .review-form .full{grid-column:1/-1}
+  .review-form input[type=text],.review-form input[type=tel],.review-form textarea{padding:13px;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:4px;font:inherit;width:100%}
+  .review-form textarea{min-height:120px;resize:vertical}
+  .review-form input:focus,.review-form textarea:focus{outline:none;border-color:var(--olive)}
+  .review-form [aria-invalid="true"]{border-color:#C0563D!important}
+  .review-form small{font-weight:400;color:var(--muted-2)}
+  .rating{border:0;padding:0;margin:0}
+  .rating legend{font-weight:500;padding:0;margin-bottom:6px}
+  .rating .stars-in{display:flex;gap:4px}
+  .rating input{position:absolute;opacity:0;width:1px;height:1px}
+  .rating label{font-size:34px;line-height:1;color:#CFC4A4;cursor:pointer;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:6px}
+  .rating label.on{color:var(--gold-2)}
+  .rating input:focus-visible + label{outline:2px solid var(--olive)}
+  .rating[aria-invalid="true"] legend{color:#C0563D}
+  .check{flex-direction:row!important;align-items:flex-start;gap:10px!important;font-weight:400!important}
+  .check input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--olive)}
+  .check[aria-invalid="true"]{color:#A2412C}
+  .review-form .form-status.ok{color:var(--olive)} .review-form .form-status.err{color:#A2412C}
+
+  /* Βήματα */
+  .steps{padding-top:var(--sec);padding-bottom:var(--sec)}
+  .steps h2{text-align:center;margin-bottom:36px}
+  .step-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px;text-align:center}
+  .step-num{font-family:var(--serif);font-size:48px;color:var(--gold-2);line-height:1}
+  .step-grid h3{font-weight:600;font-size:23px;margin:10px 0 6px}
   .step-grid p{margin:0;color:var(--muted)}
 
-  .faq{max-width:760px;margin:0 auto;padding:0 24px 88px}
-  .faq h2{font-size:38px;margin-bottom:20px}
-  .faq details{border-bottom:1px solid var(--line);padding:8px 0}
+  /* FAQ */
+  .faq{max-width:760px;margin:0 auto;padding:0 24px var(--sec)}
+  .faq h2{font-size:38px;margin-bottom:16px}
+  .faq details{border-bottom:1px solid var(--line);padding:6px 0}
   .faq summary{font-weight:600;font-size:18px;cursor:pointer;min-height:44px;padding:10px 0;display:list-item}
-  .faq details p{margin:12px 0 0;color:var(--muted)}
+  .faq details p{margin:6px 0 12px;color:var(--muted)}
 
-  .contact{background:var(--olive);color:var(--cream);padding:88px 0}
-  .contact .wrap{display:flex;flex-wrap:wrap;gap:56px}
-  .contact-intro{flex:1 1 340px;min-width:0}
-  .contact h2{color:var(--cream);font-size:clamp(38px,4.6vw,50px);line-height:1.05;margin-bottom:18px}
-  .contact h2 em{color:var(--gold-light)}
-  .contact-intro p{color:#DCD6C2;margin:0 0 28px}
+  /* Φόρμα παραγγελίας */
+  .contact{background:var(--olive);color:var(--cream);padding:var(--sec) 0}
+  .contact .wrap{display:flex;flex-wrap:wrap;gap:48px}
+  .contact-intro{flex:1 1 320px;min-width:0}
+  .contact h2{color:var(--cream);font-size:clamp(36px,4.4vw,48px);line-height:1.05;margin-bottom:16px}
+  .contact-intro p{color:#DCD6C2;margin:0 0 24px}
   .big-phone{font-family:var(--serif);font-size:40px;color:var(--cream);text-decoration:none;display:inline-block;min-height:48px;line-height:48px}
   .big-phone:hover{color:var(--gold-light)}
-  .pill-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+  .pill-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
   .pill-links a{color:var(--cream);border:1.5px solid #8C9A6E;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
   .pill-links a:hover{border-color:var(--gold-light);color:var(--gold-light)}
-  form.contact-form{flex:1 1 440px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  form.contact-form{flex:1 1 460px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
   .contact-form label{display:flex;flex-direction:column;gap:6px;font-weight:500}
   .contact-form .full{grid-column:1/-1}
-  .contact-form input{padding:14px;border:2px solid transparent;background:var(--cream);color:var(--ink);border-radius:4px;font:inherit;width:100%}
-  .contact-form input:focus{outline:none;border-color:var(--gold-light)}
-  .contact-form input[aria-invalid="true"]{border-color:#E8A08A}
-  .contact-form button{grid-column:1/-1;background:var(--gold-light);color:var(--olive);border:0;padding:18px;border-radius:999px;font:inherit;font-weight:700;font-size:17px;cursor:pointer;margin-top:6px;min-height:52px}
+  .contact-form input,.contact-form select,.contact-form textarea{padding:14px;border:2px solid transparent;background:var(--cream);color:var(--ink);border-radius:4px;font:inherit;width:100%}
+  .contact-form textarea{min-height:90px;resize:vertical}
+  .contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{outline:none;border-color:var(--gold-light)}
+  .contact-form [aria-invalid="true"]{border-color:#E8A08A}
+  .order-sum{grid-column:1/-1;background:rgba(246,241,228,.08);border:1px solid #56643A;border-radius:6px;padding:14px 18px;display:grid;grid-template-columns:1fr auto;gap:4px 0;font-size:16px}
+  .order-sum b{padding-left:16px}
+  .order-sum span{color:#DCD6C2}
+  .order-sum b{text-align:right;font-weight:600}
+  .order-sum .grand{font-size:20px;color:var(--gold-light);border-top:1px solid #56643A;padding-top:8px;margin-top:4px}
+  .contact-form button{grid-column:1/-1;background:var(--gold-light);color:var(--olive);border:0;padding:18px;border-radius:999px;font:inherit;font-weight:700;font-size:17px;cursor:pointer;margin-top:4px;min-height:52px}
   .contact-form button:disabled{opacity:.6;cursor:wait}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-  .form-status{grid-column:1/-1;margin:0;min-height:1.6em;font-weight:500}
-  .form-status.ok{color:var(--gold-light)} .form-status.err{color:#F3B9A6}
-
-  footer.site{padding:28px 24px;text-align:center;color:var(--muted-2);font-size:14px}
-  footer.site a{display:inline-block;padding:12px 4px}
+  .form-status{grid-column:1/-1;margin:0;min-height:1.6em;font-weight:600}
+  .contact .form-status.ok{color:var(--gold-light)} .contact .form-status.err{color:#F3B9A6}
   .privacy-note{grid-column:1/-1;margin:0;font-size:14px;line-height:1.5;color:#C9C3AC}
+  .privacy-note a{color:#E9E2CB}
+
+  footer.site{padding:28px 24px 32px;text-align:center;color:var(--muted-2);font-size:14px}
+  footer.site a{display:inline-block;padding:10px 4px}
   .call-bar{display:none}
 
-  @media (max-width:640px){
-    .call-bar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(246,241,228,.96);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);transition:transform .25s ease}
-    .call-bar.hidden{transform:translateY(calc(100% + 24px));visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
-    .call-bar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;white-space:nowrap}
-    .call-bar-main{flex:1;background:var(--olive);color:var(--cream)}
-    .call-bar-main:hover{color:var(--cream)}
-    .call-bar-alt{padding:0 14px;border:1.5px solid var(--olive);color:var(--olive);font-size:14px}
-    body{padding-bottom:84px}
-    .hero{padding-top:24px;gap:32px}
-    .hero-img{height:520px}
-    .story{padding-top:64px;padding-bottom:64px}
-    .story-img{height:420px}
+  @media (max-width:900px){
     .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-    .gallery-sec{padding-bottom:64px}
+  }
+  @media (max-width:640px){
+    :root{--sec:48px}
+    .call-bar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(246,241,228,.97);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);transition:transform .25s ease}
+    .call-bar.hidden{transform:translateY(calc(100% + 24px));visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+    .call-bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;white-space:nowrap}
+    .call-bar-call{border:1.5px solid var(--olive);color:var(--olive)}
+    .call-bar-order{background:var(--olive);color:var(--cream)} .call-bar-order:hover{color:var(--cream)}
+    body{padding-bottom:84px}
+    .hero{padding-top:16px;gap:28px}
+    .hero p.lead{font-size:17px}
+    .hero-media{height:440px}
+    .story-img{height:400px}
     .brand-name{font-size:22px;letter-spacing:.1em}
     .brand-sub{font-size:10.5px;letter-spacing:.22em;margin-top:6px}
     .brand-mark{width:56px;height:45px}
     .brand{gap:10px}
     .actions .btn{flex:1 1 100%}
-    form.contact-form{grid-template-columns:1fr}
+    .spec-grid{gap:14px 20px}
+    form.contact-form,form.review-form{grid-template-columns:1fr}
+    form.review-form{padding:18px}
     .big-phone{font-size:32px}
+    .review-invite .btn{width:100%}
   }
 </style>
 </head>
 <body>
 
-<div class="topbar">Νέα σοδειά · Αγουρέλαιο 2026 · Δωρεάν παράδοση από 2 δοχεία</div>
+<div class="topbar">Νέα σοδειά 2026 · Δωρεάν παράδοση από 2 δοχεία</div>
 
 <header class="site wrap">
   <a class="brand" href="/" aria-label="Κυριακόπουλος · Αργολίδα · Αγουρέλαιο, αρχική">
     <img class="brand-mark" src="/logo-mark.svg" width="70" height="56" alt="">
     <span>
-      <span class="brand-name" style="display:block">ΚΥΡΙΑΚΟΠΟΥΛΟΣ</span>
-      <span class="brand-sub" style="display:block">ΑΡΓΟΛΙΔΑ · ΑΓΟΥΡΕΛΑΙΟ</span>
+      <span class="brand-name">ΚΥΡΙΑΚΟΠΟΥΛΟΣ</span>
+      <span class="brand-sub">ΑΡΓΟΛΙΔΑ · ΑΓΟΥΡΕΛΑΙΟ</span>
     </span>
   </a>
-  <a class="btn btn-solid" href="tel:+306975995497">
+  <a class="btn btn-solid" href="tel:+306975995497" data-track="click_phone">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
     697 599 5497
   </a>
 </header>
 
 <main>
+  <!-- 1. Πρώτη οθόνη -->
   <section class="hero wrap">
     <div class="hero-text">
-      <div class="eyebrow">Εξαιρετικό παρθένο · Μανάκι &amp; Κορωνέικη</div>
+      <div class="eyebrow">Οικογενειακή παραγωγή · Μανάκι &amp; Κορωνέικη</div>
       <h1>Το λάδι του χωριού σας.<br><em>Ακόμα κι αν δεν έχετε χωριό.</em></h1>
-      <p class="lead">Αγουρέλαιο από τα χωράφια της οικογένειάς μας στην Αργολίδα. Χωρίς μεσάζοντες και χωρίς ράφι: το φέρνω εγώ, ο ίδιος, στην πόρτα σας.</p>
+      <p class="lead">Αγουρέλαιο από τους οικογενειακούς μας ελαιώνες στην Αργολίδα. Χωρίς μεσάζοντες, με προσωπική επικοινωνία και παράδοση απευθείας στο σπίτι σας στην Αθήνα.</p>
       <div class="price-chip"><b>30 €</b><span>δοχείο 5 λίτρων · 6 € το λίτρο</span><strong class="price-free">Δωρεάν παράδοση από 2 δοχεία</strong></div>
       <div class="actions">
-        <a class="btn btn-solid" href="tel:+306975995497">Καλέστε τώρα</a>
-        <a class="btn btn-line" href="#forma">Θέλω να με καλέσετε</a>
+        <a class="btn btn-solid" href="#forma" data-track="click_order" data-place="hero">Θέλω να παραγγείλω</a>
+        <a class="btn btn-line" href="tel:+306975995497" data-track="click_phone">Τηλεφωνική παραγγελία</a>
       </div>
       <div class="msg-links">
-        <a href="https://wa.me/306975995497" target="_blank" rel="noopener">Μήνυμα στο WhatsApp</a>
-        <a href="viber://chat?number=%2B306975995497">Μήνυμα στο Viber</a>
+        <a href="https://wa.me/306975995497" target="_blank" rel="noopener" data-track="click_whatsapp">Μήνυμα στο WhatsApp</a>
+        <a href="viber://chat?number=%2B306975995497" data-track="click_viber">Μήνυμα στο Viber</a>
       </div>
     </div>
-    <video class="hero-img" id="hero-video" src="/video-xorafi.mp4" poster="/video-poster.jpg" width="720" height="1280" autoplay muted loop playsinline preload="auto" aria-label="Ο παραγωγός φροντίζει νεαρό ελαιόδεντρο την ώρα που ανατέλλει ο ήλιος"></video>
+    <!-- Μόλις ανεβάσεις τη φωτογραφία /foto-doxeio.jpg, μπαίνει αυτόματα εδώ στη θέση του βίντεο. -->
+    <video class="hero-media" id="hero-video" src="/video-xorafi.mp4" poster="/video-poster.webp" width="720" height="1280" autoplay muted loop playsinline preload="auto" aria-label="Ο παραγωγός φροντίζει νεαρό ελαιόδεντρο την ώρα που ανατέλλει ο ήλιος"></video>
   </section>
 
-  <section class="trust" aria-label="Γιατί να μας εμπιστευτείτε">
+  <!-- 2. Μπάρα εμπιστοσύνης -->
+  <section class="trust" aria-label="Με μια ματιά">
     <div class="wrap">
       <div class="trust-item">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F3B1F" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-        <div><strong>Από την Αργολίδα</strong><span>Οικογενειακά χωράφια</span></div>
+        <div><strong>Από την Αργολίδα</strong><span>Οικογενειακοί ελαιώνες</span></div>
+      </div>
+      <div class="trust-item">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F3B1F" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg>
+        <div><strong>Απευθείας από τον παραγωγό</strong><span>Προσωπική επικοινωνία, χωρίς μεσάζοντες</span></div>
       </div>
       <div class="trust-item">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F3B1F" stroke-width="1.8" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>
-        <div><strong>Δωρεάν παράδοση</strong><span>Από 2 δοχεία, σε όλη την Αθήνα</span></div>
+        <div><strong>Δωρεάν παράδοση</strong><span>Από 2 δοχεία, στην Αθήνα</span></div>
       </div>
       <div class="trust-item">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F3B1F" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>
-        <div><strong>Απόδειξη σε κάθε αγορά</strong><span>Νόμιμος παραγωγός-έμπορος</span></div>
-      </div>
-      <div class="trust-item">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F3B1F" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
-        <div><strong>Μετρητά ή μεταφορά</strong><span>Όπως σας βολεύει</span></div>
+        <div><strong>Απόδειξη σε κάθε αγορά</strong><span>Μετρητά ή τραπεζική μεταφορά</span></div>
       </div>
     </div>
   </section>
 
-  <section class="story wrap">
-    <img class="story-img" src="/foto-gerikodentro.jpg" width="667" height="1000" alt="Γέρικη ελιά με χοντρό κορμό στον ελαιώνα της οικογένειας" loading="lazy">
+  <!-- 3. Γιατί το δικό μας λάδι -->
+  <section class="why wrap" aria-labelledby="why-title">
+    <div class="sec-head">
+      <div class="eyebrow">Γιατί εμάς</div>
+      <h2 id="why-title">Γιατί το δικό μας λάδι;</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><h3>Δική μας οικογενειακή παραγωγή</h3><p>Καλλιεργούμε τις ελιές μας στα οικογενειακά μας χωράφια στην Αργολίδα.</p></div>
+      <div class="why-card"><h3>Γνωρίζετε την προέλευση</h3><p>Ξέρετε από πού προέρχεται το λάδι σας και ποιος βρίσκεται πίσω από την παραγωγή του.</p></div>
+      <div class="why-card"><h3>Η φετινή μας σοδειά</h3><p>Ελαιόλαδο από τη συγκομιδή του 2026, με τον χαρακτήρα της Μανάκι και της Κορωνέικης.</p></div>
+      <div class="why-card"><h3>Προσωπική εξυπηρέτηση</h3><p>Μιλάτε απευθείας μαζί μας και κανονίζουμε την παράδοση στο σπίτι σας.</p></div>
+    </div>
+  </section>
+
+  <!-- 4. Το προϊόν και οι ποσότητες -->
+  <section class="product" id="ladi" aria-labelledby="product-title">
+    <div class="wrap">
+      <div class="product-top">
+        <div class="product-text">
+          <div class="eyebrow">Το ελαιόλαδό μας</div>
+          <h2 id="product-title" style="margin:10px 0 18px">Από τα δικά μας χωράφια, στο δικό σας τραπέζι.</h2>
+          <p>Οικογενειακό αγουρέλαιο από την Αργολίδα, από τις ποικιλίες Μανάκι και Κορωνέικη, με φρουτώδη και πικάντικο χαρακτήρα.</p>
+          <p>Ιδανικό για το καθημερινό τραπέζι: στη σαλάτα, στο φρέσκο ψωμί, στα όσπρια και στη μεσογειακή μαγειρική.</p>
+          <div class="spec-grid">
+            <div><small>Προέλευση</small><b>Αργολίδα</b></div>
+            <div><small>Ποικιλίες</small><b>Μανάκι · Κορωνέικη</b></div>
+            <div><small>Τύπος</small><b>Αγουρέλαιο</b></div>
+            <div><small>Σοδειά</small><b>2026</b></div>
+            <div><small>Συσκευασία</small><b>Δοχείο 5 λίτρων</b></div>
+            <div><small>Γεύση</small><b>Φρουτώδες, πικάντικο</b></div>
+          </div>
+        </div>
+        <!-- Οι φωτογραφίες εμφανίζονται μόνες τους μόλις ανεβάσεις αρχεία με αυτά ακριβώς τα ονόματα. -->
+        <div class="product-photos" id="product-photos" hidden>
+          <figure hidden><img src="/foto-doxeio.jpg" alt="Το δοχείο 5 λίτρων, όπως παραδίδεται" onload="showPhoto(this)"></figure>
+          <figure hidden><img src="/foto-ladi.jpg" alt="Το πράσινο αγουρέλαιο σε πιάτο" onload="showPhoto(this)"></figure>
+        </div>
+      </div>
+
+      <div class="qty" aria-labelledby="qty-title">
+        <div class="eyebrow">Από την οικογένειά μας στη δική σας</div>
+        <h3 id="qty-title">Επιλέξτε την ποσότητά σας</h3>
+        <div class="qty-grid">
+          <div class="qty-card">
+            <div class="cans">1 δοχείο</div>
+            <div class="liters">5 λίτρα</div>
+            <div class="total">30 €</div>
+            <div class="per">6 € το λίτρο</div>
+            <div class="deliv soft">Παράδοση κατόπιν συνεννόησης</div>
+            <a class="btn btn-line" href="#forma" data-qty="1" data-track="select_quantity">Επιλέγω 5 λίτρα</a>
+          </div>
+          <div class="qty-card lead-opt">
+            <div class="cans">2 δοχεία</div>
+            <div class="liters">10 λίτρα</div>
+            <div class="total">60 €</div>
+            <div class="per">6 € το λίτρο</div>
+            <div class="deliv">Δωρεάν παράδοση στην Αθήνα</div>
+            <a class="btn btn-solid" href="#forma" data-qty="2" data-track="select_quantity">Επιλέγω 10 λίτρα</a>
+          </div>
+          <div class="qty-card">
+            <div class="cans">4 δοχεία</div>
+            <div class="liters">20 λίτρα</div>
+            <div class="total">120 €</div>
+            <div class="per">6 € το λίτρο</div>
+            <div class="deliv">Δωρεάν παράδοση στην Αθήνα</div>
+            <a class="btn btn-line" href="#forma" data-qty="4" data-track="select_quantity">Επιλέγω 20 λίτρα</a>
+          </div>
+        </div>
+        <p class="qty-note">Για περισσότερα δοχεία ή ομαδική παραγγελία, γράψτε τον αριθμό στη φόρμα ή καλέστε μας.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Η οικογένεια -->
+  <section class="story wrap" aria-labelledby="story-title">
+    <!-- Αν έχεις φωτογραφία όπου φαίνεται το πρόσωπό σου, βάλ' τη εδώ στη θέση της /foto-paragogos.webp. -->
+    <img class="story-img" src="/foto-paragogos.webp" width="562" height="1000" alt="Ο παραγωγός φροντίζει νεαρό ελαιόδεντρο στα οικογενειακά χωράφια" loading="lazy">
     <div class="story-text">
       <div class="eyebrow">Η οικογένεια</div>
-      <h2>Δεν έχουμε ετικέτα για να σας πείσουμε. Έχουμε το όνομά μας.</h2>
-      <p>Κάθε φθινόπωρο μαζεύουμε τις ελιές μας νωρίς, όσο είναι ακόμα πράσινες. Από αυτές βγαίνει το αγουρέλαιο: πράσινο, φρουτώδες, με εκείνο το τσίμπημα στον λαιμό που ξέρουν όσοι μεγάλωσαν με λάδι του χωριού.</p>
-      <p>Δεν το πουλάμε σε σούπερ μάρκετ. Το φέρνουμε απευθείας σε σπίτια στην Αθήνα.</p>
+      <h2 id="story-title">Πίσω από κάθε δοχείο, υπάρχει μια οικογένεια.</h2>
+      <p>Στα οικογενειακά μας χωράφια στην Αργολίδα καλλιεργούμε τις δικές μας ελιές, Μανάκι και Κορωνέικη. Κάθε χρονιά φροντίζουμε τα δέντρα μας, συμμετέχουμε στη συγκομιδή και παρακολουθούμε την παραγωγή του λαδιού μας.</p>
+      <p>Φέτος αποφασίσαμε να διαθέσουμε ένα μέρος της σοδειάς μας απευθείας σε οικογένειες στην Αθήνα. Θέλουμε να ξέρετε από πού έρχεται το λάδι σας και ποιος είναι ο άνθρωπος πίσω από αυτό.</p>
+      <p>Για εμάς το ελαιόλαδο δεν είναι απλώς ένα προϊόν. Είναι κομμάτι της καθημερινότητάς μας, της οικογένειάς μας και του τόπου μας. Δεν στηριζόμαστε σε μεγάλα λόγια. Στηριζόμαστε στη δουλειά μας και στο όνομά μας.</p>
       <div class="signature">— Οικογένεια Κυριακόπουλου</div>
     </div>
   </section>
 
+  <!-- 6. Ποιότητα και διαφάνεια -->
+  <section class="quality" aria-labelledby="quality-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Ποιότητα και διαφάνεια</div>
+        <h2 id="quality-title">Γνωρίζετε τι βάζετε στο τραπέζι σας.</h2>
+        <p>Η προέλευση, η φροντίδα των ελαιώνων και η διαφάνεια στην παραγωγή είναι βασικές αξίες της οικογένειάς μας.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Προέλευση</dt><dd>Οικογενειακοί ελαιώνες, Αργολίδα</dd></div>
+        <div><dt>Ποικιλίες</dt><dd>Μανάκι &amp; Κορωνέικη</dd></div>
+        <div><dt>Έτος συγκομιδής</dt><dd>2026</dd></div>
+        <div><dt>Διάθεση</dt><dd>Απευθείας από τον παραγωγό</dd></div>
+        <!-- Συμπλήρωσε και βγάλε το hidden μόνο όταν έχεις επιβεβαιωμένα στοιχεία. -->
+        <div hidden><dt>Ημερομηνία συγκομιδής</dt><dd>—</dd></div>
+        <div hidden><dt>Παρτίδα</dt><dd>—</dd></div>
+        <div hidden><dt>Οξύτητα (εργαστηριακή ανάλυση)</dt><dd>—</dd></div>
+        <div hidden><dt>Κατηγορία</dt><dd>—</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 7. Φωτογραφίες -->
   <section class="gallery-sec" aria-labelledby="gallery-title">
     <div class="wrap">
-      <div class="eyebrow">Αργολίδα</div>
-      <h2 id="gallery-title">Από τα χωράφια μας</h2>
-      <div class="gallery">
-        <img src="/foto-kladi.jpg" width="933" height="1400" alt="Ανθισμένο κλαδί ελιάς με τα βουνά της Αργολίδας πίσω" loading="lazy">
-        <img src="/foto-seires.jpg" width="1000" height="667" alt="Σειρές από ελαιόδεντρα στον ελαιώνα" loading="lazy">
-        <img src="/foto-dentro.jpg" width="750" height="1000" alt="Μεγάλο ελαιόδεντρο κάτω από καθαρό ουρανό" loading="lazy">
-        <img src="/foto-lofoi.jpg" width="667" height="1000" alt="Ελαιώνας με τους λόφους της Αργολίδας" loading="lazy">
-        <img src="/foto-ouranos.jpg" width="750" height="1000" alt="Ελιά στον γαλάζιο ουρανό" loading="lazy">
-        <img src="/foto-gantia.jpg" width="750" height="1000" alt="Χέρι με γάντι εργασίας φροντίζει νεαρό ελαιόδεντρο" loading="lazy">
+      <div class="sec-head">
+        <div class="eyebrow">Αργολίδα</div>
+        <h2 id="gallery-title">Από τα χωράφια μας</h2>
       </div>
-      <figure class="harvest">
-        <img src="/foto-mazema.jpg" width="1400" height="715" alt="Μάζεμα ελιάς: τα δίχτυα απλωμένα κάτω από τα δέντρα και οι ελιές πάνω τους" loading="lazy">
-      </figure>
+      <div class="gallery" id="gallery">
+        <img src="/foto-lofoi.webp" width="667" height="1000" alt="Ο ελαιώνας με τους λόφους της Αργολίδας" loading="lazy">
+        <img src="/foto-dentro.webp" width="750" height="1000" alt="Μεγάλο ελαιόδεντρο κάτω από καθαρό ουρανό" loading="lazy">
+        <img src="/foto-kladi.webp" width="666" height="1000" alt="Κλαδί ελιάς με τα βουνά της Αργολίδας πίσω" loading="lazy">
+        <img src="/foto-mazema.webp" width="1400" height="715" alt="Μάζεμα ελιάς: τα δίχτυα απλωμένα κάτω από τα δέντρα" loading="lazy">
+        <img src="/foto-mazema-2.webp" width="1400" height="806" alt="Στο μάζεμα, ανάμεσα στα δέντρα και τα δίχτυα" loading="lazy" hidden data-more>
+        <img src="/foto-seires.webp" width="1000" height="667" alt="Σειρές από ελαιόδεντρα στον ελαιώνα" loading="lazy" hidden data-more>
+        <img src="/foto-gerikodentro.webp" width="667" height="1000" alt="Γέρικη ελιά με χοντρό κορμό" loading="lazy" hidden data-more>
+        <img src="/foto-ouranos.webp" width="750" height="1000" alt="Ελιά στον γαλάζιο ουρανό" loading="lazy" hidden data-more>
+        <img src="/foto-gantia.webp" width="750" height="1000" alt="Χέρι με γάντι εργασίας φροντίζει νεαρό ελαιόδεντρο" loading="lazy" hidden data-more>
+      </div>
+      <button class="btn btn-line more-photos" type="button" id="more-photos" aria-controls="gallery" aria-expanded="false">Δείτε περισσότερες φωτογραφίες</button>
     </div>
   </section>
 
-  <section class="product">
+  <!-- 8. Η φετινή σοδειά -->
+  <section class="harvest-band" aria-labelledby="harvest-title">
     <div class="wrap">
-      <div class="specs">
-        <h2>Τι παίρνετε</h2>
-        <div class="spec-grid">
-          <div><small>Κατηγορία</small><b>Εξαιρετικό παρθένο</b></div>
-          <div><small>Τύπος</small><b>Αγουρέλαιο</b></div>
-          <div><small>Ποικιλίες</small><b>Μανάκι · Κορωνέικη</b></div>
-          <div><small>Γεύση</small><b>Φρουτώδες, πικάντικο</b></div>
+      <div class="eyebrow">Σοδειά 2026</div>
+      <h2 id="harvest-title">Μικρή οικογενειακή παραγωγή. Προσωπική φροντίδα.</h2>
+      <p>Κάθε χρονιά διαθέτουμε περιορισμένη ποσότητα λαδιού από τους οικογενειακούς μας ελαιώνες. Φέτος διαθέτουμε αρχικά</p>
+      <div class="big">850 λίτρα</div>
+      <p>απευθείας σε νοικοκυριά στην Αθήνα. Από τα δικά μας χωράφια, από τη δική μας σοδειά.</p>
+      <a class="btn" href="#forma" data-track="click_order" data-place="harvest">Ενδιαφέρομαι για τη φετινή σοδειά</a>
+    </div>
+  </section>
+
+  <!-- 9. Αξιολογήσεις -->
+  <section class="reviews wrap" id="axiologiseis" aria-labelledby="reviews-title">
+    <div id="reviews-list-wrap" hidden>
+      <div class="sec-head">
+        <div class="eyebrow">Αξιολογήσεις</div>
+        <h2 id="reviews-title">Τι λένε όσοι μας εμπιστεύτηκαν</h2>
+      </div>
+      <div class="review-grid" id="review-grid"></div>
+      <p class="review-note">Δημοσιεύουμε αξιολογήσεις μόνο από πελάτες μας, αφού επιβεβαιώσουμε την αγορά με βάση το τηλέφωνο της παραγγελίας.</p>
+    </div>
+
+    <div class="review-invite">
+      <div>
+        <h3>Αγοράσατε το λάδι μας;</h3>
+        <p>Πείτε μας πώς σας φάνηκε. Η γνώμη σας βοηθά και άλλες οικογένειες να μας γνωρίσουν.</p>
+      </div>
+      <button class="btn btn-line" type="button" id="review-open" aria-controls="review-form" aria-expanded="false">Γράψτε αξιολόγηση</button>
+    </div>
+
+    <form class="review-form" id="review-form" novalidate hidden>
+      <label>Όνομα <small>όπως θέλετε να εμφανίζεται</small>
+        <input type="text" name="name" autocomplete="given-name" required maxlength="60" placeholder="π.χ. Μαρία Κ.">
+      </label>
+      <label>Περιοχή <small>(προαιρετικό)</small>
+        <input type="text" name="area" maxlength="60" placeholder="π.χ. Χαλάνδρι">
+      </label>
+      <fieldset class="rating full" id="rating">
+        <legend>Βαθμολογία</legend>
+        <div class="stars-in">
+          <input type="radio" name="rating" id="r1" value="1"><label for="r1" aria-label="1 αστέρι">★</label>
+          <input type="radio" name="rating" id="r2" value="2"><label for="r2" aria-label="2 αστέρια">★</label>
+          <input type="radio" name="rating" id="r3" value="3"><label for="r3" aria-label="3 αστέρια">★</label>
+          <input type="radio" name="rating" id="r4" value="4"><label for="r4" aria-label="4 αστέρια">★</label>
+          <input type="radio" name="rating" id="r5" value="5"><label for="r5" aria-label="5 αστέρια">★</label>
         </div>
-        <p style="margin:28px 0 0;color:var(--muted)">Ιδανικό ωμό: στη χωριάτικη, στο ψωμί, στα όσπρια.</p>
+      </fieldset>
+      <label class="full">Η αξιολόγησή σας
+        <textarea name="text" required minlength="10" maxlength="800" placeholder="Γεύση, ποιότητα, εξυπηρέτηση, παράδοση…"></textarea>
+      </label>
+      <label class="full">Τηλέφωνο της παραγγελίας <small>δεν δημοσιεύεται, μόνο για να επιβεβαιώσουμε ότι είστε πελάτης μας</small>
+        <input type="tel" name="phone" autocomplete="tel" inputmode="tel" required maxlength="20">
+      </label>
+      <label class="full check" id="consent-label">
+        <input type="checkbox" name="consent" required>
+        <span>Συμφωνώ να δημοσιευτεί η αξιολόγησή μου στη σελίδα με το όνομα και την περιοχή που έγραψα.</span>
+      </label>
+      <div class="hp" aria-hidden="true">
+        <label>Αφήστε κενό <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
       </div>
-      <div class="price-card">
-        <div class="eyebrow" style="color:var(--muted-2)">Δοχείο</div>
-        <div class="size">5 λίτρα</div>
-        <div class="price">30 €</div>
-        <div style="color:var(--muted)">6 € το λίτρο</div>
-        <a class="btn btn-solid" href="#forma">Το θέλω</a>
-        <div style="color:var(--muted);font-size:15px;margin-top:14px">Δωρεάν παράδοση από 2 δοχεία. Για περισσότερα, τα λέμε στο τηλέφωνο.</div>
-      </div>
-    </div>
+      <button class="btn btn-solid full" type="submit">Αποστολή αξιολόγησης</button>
+      <p class="form-status full" id="review-status" role="status" aria-live="polite"></p>
+      <p class="full" style="margin:0;font-size:14px;color:var(--muted-2)">Η αξιολόγηση εμφανίζεται αφού την ελέγξουμε. Δείτε την <a href="/privacy.html">πολιτική απορρήτου</a>.</p>
+    </form>
   </section>
 
-  <section class="steps wrap">
-    <h2>Τρία βήματα, χωρίς <span style="white-space:nowrap">e-shop</span></h2>
+  <!-- 10. Πώς παραγγέλνετε -->
+  <section class="steps wrap" aria-labelledby="steps-title">
+    <h2 id="steps-title">Το λάδι σας, σε τρία απλά βήματα.</h2>
     <div class="step-grid">
-      <div><div class="step-num">1</div><h3>Γράψτε ή καλέστε</h3><p>Συμπληρώστε τη φόρμα ή πάρτε με τηλέφωνο. Απαντώ γρήγορα.</p></div>
-      <div><div class="step-num">2</div><h3>Τα λέμε</h3><p>Συμφωνούμε πόσα δοχεία θέλετε, πότε και πού.</p></div>
-      <div><div class="step-num">3</div><h3>Στην πόρτα σας</h3><p>Το φέρνω ο ίδιος. Πληρώνετε μετρητά ή με μεταφορά και παίρνετε απόδειξη.</p></div>
+      <div><div class="step-num">1</div><h3>Επιλέγετε ποσότητα</h3><p>Συμπληρώνετε τη φόρμα ή μας καλείτε στο τηλέφωνο.</p></div>
+      <div><div class="step-num">2</div><h3>Επιβεβαιώνουμε</h3><p>Συμφωνούμε την ποσότητα, την περιοχή και την ημέρα παράδοσης.</p></div>
+      <div><div class="step-num">3</div><h3>Στην πόρτα σας</h3><p>Σας φέρνουμε το λάδι. Πληρώνετε μετρητά ή με μεταφορά και παίρνετε απόδειξη.</p></div>
     </div>
   </section>
 
-  <section class="faq">
-    <h2>Συχνές ερωτήσεις</h2>
-    <details><summary>Σε ποιες περιοχές φέρνετε;</summary><p>Σε όλη την Αθήνα. Από 2 δοχεία και πάνω η παράδοση είναι δωρεάν. Για 1 δοχείο, τα λέμε στο τηλέφωνο.</p></details>
+  <!-- 11. Συχνές ερωτήσεις -->
+  <section class="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Συχνές ερωτήσεις</h2>
+    <details><summary>Από πού προέρχεται το ελαιόλαδο;</summary><p>Από τους οικογενειακούς μας ελαιώνες στην Αργολίδα. Είναι λάδι από τη δική μας σοδειά.</p></details>
+    <details><summary>Ποιες ποικιλίες ελιάς καλλιεργείτε;</summary><p>Μανάκι και Κορωνέικη.</p></details>
     <details><summary>Τι είναι το αγουρέλαιο;</summary><p>Λάδι από ελιές που μαζεύονται νωρίς, πριν ωριμάσουν πλήρως. Βγαίνει λιγότερο, αλλά πιο πράσινο και πιο έντονο σε άρωμα και γεύση.</p></details>
+    <details><summary>Ποιας χρονιάς είναι η παραγωγή;</summary><p>Είναι από τη φετινή σοδειά, του 2026.</p></details>
+    <details><summary>Πώς μπορώ να ξέρω την ποιότητά του;</summary><p>Μιλάτε απευθείας με τον παραγωγό και μπορείτε να ρωτήσετε ό,τι θέλετε για τα χωράφια, τη συγκομιδή και την παραγωγή. Ό,τι στοιχείο ποιότητας δημοσιεύουμε εδώ, το δημοσιεύουμε μόνο όταν είναι επιβεβαιωμένο.</p></details>
+    <details><summary>Πόσο κοστίζει το δοχείο;</summary><p>30 € το δοχείο των 5 λίτρων, δηλαδή 6 € το λίτρο.</p></details>
+    <details><summary>Μπορώ να παραγγείλω μόνο 5 λίτρα;</summary><p>Ναι. Για ένα δοχείο, την παράδοση τη συζητάμε μαζί στο τηλέφωνο. Από 2 δοχεία και πάνω η παράδοση είναι δωρεάν.</p></details>
+    <details><summary>Σε ποιες περιοχές παραδίδετε;</summary><p>Σε όλη την Αθήνα. Από 2 δοχεία και πάνω η παράδοση είναι δωρεάν.</p></details>
+    <details><summary>Πότε θα παραλάβω την παραγγελία μου;</summary><p>Όταν σας καλέσουμε για να επιβεβαιώσουμε την παραγγελία, συμφωνούμε μαζί την ημέρα παράδοσης.</p></details>
     <details><summary>Πώς πληρώνω;</summary><p>Μετρητά στην παράδοση ή με τραπεζική μεταφορά, όπως σας βολεύει. Παίρνετε πάντα απόδειξη.</p></details>
-    <details><summary>Πώς το φυλάω;</summary><p>Σε δροσερό και σκοτεινό μέρος, μακριά από τη ζέστη της κουζίνας, με το καπάκι καλά κλεισμένο.</p></details>
+    <details><summary>Μπορώ να κάνω ομαδική παραγγελία;</summary><p>Ναι. Πείτε μας πόσα δοχεία χρειάζεστε συνολικά και πού, και το κανονίζουμε μαζί στο τηλέφωνο.</p></details>
+    <details><summary>Πώς πρέπει να φυλάω το λάδι;</summary><p>Σε δροσερό και σκοτεινό μέρος, μακριά από τη ζέστη της κουζίνας, με το καπάκι καλά κλεισμένο.</p></details>
   </section>
 
-  <section class="contact" id="forma">
+  <!-- 12. Φόρμα παραγγελίας -->
+  <section class="contact" id="forma" aria-labelledby="form-title">
     <div class="wrap">
       <div class="contact-intro">
-        <h2>Γράψτε μου.<br><em>Σας καλώ εγώ.</em></h2>
-        <p>Ή πάρτε με απευθείας. Απαντώ γρήγορα.</p>
-        <a class="big-phone" href="tel:+306975995497">697 599 5497</a>
+        <h2 id="form-title">Παραγγείλτε το λάδι σας.</h2>
+        <p>Συμπληρώστε τα στοιχεία σας και θα επικοινωνήσουμε προσωπικά μαζί σας για την παράδοση. Ή καλέστε μας απευθείας.</p>
+        <a class="big-phone" href="tel:+306975995497" data-track="click_phone">697 599 5497</a>
         <div class="pill-links">
-          <a href="https://wa.me/306975995497" target="_blank" rel="noopener">WhatsApp</a>
-          <a href="viber://chat?number=%2B306975995497">Viber</a>
+          <a href="https://wa.me/306975995497" target="_blank" rel="noopener" data-track="click_whatsapp">WhatsApp</a>
+          <a href="viber://chat?number=%2B306975995497" data-track="click_viber">Viber</a>
         </div>
       </div>
 
       <form class="contact-form" id="contact-form" novalidate>
-        <label>Όνομα
+        <label>Ονοματεπώνυμο
           <input type="text" name="name" autocomplete="name" required maxlength="80">
         </label>
-        <label>Τηλέφωνο
+        <label>Τηλέφωνο επικοινωνίας
           <input type="tel" name="phone" autocomplete="tel" inputmode="tel" required maxlength="20">
         </label>
-        <label>Περιοχή
+        <label>Περιοχή παράδοσης
           <input type="text" name="area" placeholder="π.χ. Χαλάνδρι" maxlength="80">
         </label>
         <label>Δοχεία 5 λίτρων
-          <input type="number" name="quantity" min="1" max="50" placeholder="π.χ. 2" inputmode="numeric">
+          <select name="quantity" id="quantity">
+            <option value="1">1 δοχείο (5 λίτρα)</option>
+            <option value="2">2 δοχεία (10 λίτρα)</option>
+            <option value="3">3 δοχεία (15 λίτρα)</option>
+            <option value="4">4 δοχεία (20 λίτρα)</option>
+            <option value="5">5 δοχεία (25 λίτρα)</option>
+            <option value="6">6 δοχεία (30 λίτρα)</option>
+            <option value="8">8 δοχεία (40 λίτρα)</option>
+            <option value="10">10 δοχεία (50 λίτρα)</option>
+          </select>
         </label>
-        <label class="full">Πότε να σας καλέσω; (προαιρετικό)
+        <div class="order-sum" id="order-sum" aria-live="polite">
+          <span>Ποσότητα</span><b id="sum-qty">1 × 5 λίτρα = 5 λίτρα</b>
+          <span>Παράδοση</span><b id="sum-deliv">Κατόπιν συνεννόησης</b>
+          <span class="grand">Σύνολο</span><b class="grand" id="sum-total">30 €</b>
+        </div>
+        <label class="full">Πότε να σας καλέσουμε; (προαιρετικό)
           <input type="text" name="when" placeholder="π.χ. απόγευμα" maxlength="80">
+        </label>
+        <label class="full">Σχόλια (προαιρετικό)
+          <textarea name="notes" maxlength="500" placeholder="π.χ. περισσότερα δοχεία, όροφος, κουδούνι"></textarea>
         </label>
         <div class="hp" aria-hidden="true">
           <label>Αφήστε κενό <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
         </div>
-        <button type="submit">Στείλτε — θα σας καλέσω</button>
+        <button type="submit">Αποστολή αιτήματος παραγγελίας</button>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-        <p class="privacy-note">Τα στοιχεία σας χρησιμοποιούνται μόνο για να σας καλέσω για την παραγγελία σας. Δεν τα δίνω σε κανέναν.</p>
+        <p class="privacy-note">Δεν χρειάζεται ηλεκτρονική πληρωμή. Θα σας καλέσουμε για να επιβεβαιώσουμε την παραγγελία και την ημέρα παράδοσης. Τα στοιχεία σας τα χρησιμοποιούμε μόνο γι’ αυτό και δεν τα δίνουμε σε κανέναν (<a href="/privacy.html">πολιτική απορρήτου</a>).</p>
       </form>
     </div>
   </section>
 </main>
 
 <div class="call-bar" id="call-bar">
-  <a class="call-bar-main" href="tel:+306975995497">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-    Καλέστε 697 599 5497
+  <a class="call-bar-call" href="tel:+306975995497" data-track="click_phone">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+    Καλέστε μας
   </a>
-  <a class="call-bar-alt" href="https://wa.me/306975995497" target="_blank" rel="noopener" aria-label="Μήνυμα στο WhatsApp">WhatsApp</a>
+  <a class="call-bar-order" href="#forma" data-track="click_order" data-place="bar">Παραγγελία</a>
 </div>
 
-<footer class="site"><img src="/logo-full.svg" width="220" height="122" alt="Κυριακόπουλος · Αργολίδα · Αγουρέλαιο" loading="lazy" style="margin:0 auto 14px"><br>Ελαιόλαδο από την οικογένεια Κυριακόπουλου · Αργολίδα → Αθήνα · <a href="tel:+306975995497">697 599 5497</a></footer>
+<footer class="site">
+  <img src="/logo-full.svg" width="220" height="122" alt="Κυριακόπουλος · Αργολίδα · Αγουρέλαιο" loading="lazy" style="margin:0 auto 14px">
+  Ελαιόλαδο από την οικογένεια Κυριακόπουλου · Αργολίδα → Αθήνα · <a href="tel:+306975995497">697 599 5497</a><br>
+  <!-- Εδώ πρόσθεσε τα επαγγελματικά στοιχεία (επωνυμία, ΑΦΜ, διεύθυνση) όταν τα επιβεβαιώσεις. -->
+  <a href="/privacy.html">Πολιτική απορρήτου</a>
+</footer>
 
 <script>
+// Μέτρηση ενεργειών: δεν κάνει τίποτα μέχρι να μπει Google Analytics ή Meta Pixel (με συγκατάθεση).
+// Δεν στέλνει ποτέ προσωπικά στοιχεία.
+function track(name, params) {
+  try {
+    if (window.gtag) window.gtag('event', name, params || {});
+    if (window.fbq) window.fbq('trackCustom', name, params || {});
+  } catch (e) {}
+}
+document.addEventListener('click', function (e) {
+  var el = e.target.closest && e.target.closest('[data-track]');
+  if (el) track(el.getAttribute('data-track'), { place: el.getAttribute('data-place') || '', quantity: el.getAttribute('data-qty') || '' });
+});
+
+(function () {
+  var video = document.getElementById('hero-video');
+  var probe = new Image();
+  probe.onload = function () {
+    var img = document.createElement('img');
+    img.className = 'hero-media';
+    img.src = probe.src;
+    img.alt = 'Το αγουρέλαιο Κυριακόπουλου στο δοχείο των 5 λίτρων';
+    img.width = probe.naturalWidth; img.height = probe.naturalHeight;
+    video.replaceWith(img);
+  };
+  probe.src = '/foto-doxeio.jpg';
+  if (video && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    video.removeAttribute('autoplay'); video.pause();
+  }
+})();
+
+// Μπάρα κινητού: κρύβεται όταν φαίνονται τα κουμπιά της πρώτης οθόνης ή η φόρμα.
 (function () {
   var bar = document.getElementById('call-bar');
   var hero = document.querySelector('.hero .actions');
@@ -360,25 +686,58 @@
   if (hero) io.observe(hero);
   if (contact) io.observe(contact);
 })();
+
+// Περισσότερες φωτογραφίες
 (function () {
-  var v = document.getElementById('hero-video');
-  if (v && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    v.removeAttribute('autoplay'); v.pause();
-  }
+  var btn = document.getElementById('more-photos');
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('[data-more]').forEach(function (img) { img.hidden = false; });
+    btn.hidden = true;
+    btn.setAttribute('aria-expanded', 'true');
+  });
 })();
+
+function phoneDigits(v) { return (v || '').replace(/\D/g, ''); }
+function phoneOk(v) { var d = phoneDigits(v); return d.length >= 10 && d.length <= 14; }
+function setStatus(el, text, kind) { el.textContent = text; el.className = 'form-status' + (el.classList.contains('full') ? ' full' : '') + (kind ? ' ' + kind : ''); }
+function postJSON(url, data) {
+  return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+    .then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (body) {
+        if (!r.ok) { var err = new Error(body.error || 'send_failed'); err.status = r.status; throw err; }
+        return body;
+      });
+    });
+}
+
+// Φόρμα παραγγελίας με αυτόματο σύνολο
 (function () {
   var form = document.getElementById('contact-form');
   var status = document.getElementById('form-status');
   var button = form.querySelector('button[type="submit"]');
   var F = form.elements;
   var startedAt = Date.now();
+  var startedTracked = false;
 
-  function setStatus(text, kind) {
-    status.textContent = text;
-    status.className = 'form-status' + (kind ? ' ' + kind : '');
+  function updateSum() {
+    var n = parseInt(F.quantity.value, 10) || 1;
+    document.getElementById('sum-qty').textContent = n + ' × 5 λίτρα = ' + (n * 5) + ' λίτρα';
+    document.getElementById('sum-deliv').textContent = n >= 2 ? 'Δωρεάν' : 'Κατόπιν συνεννόησης';
+    document.getElementById('sum-total').textContent = (n * 30) + ' €';
   }
+  F.quantity.addEventListener('change', updateSum);
+  updateSum();
 
-  function phoneDigits(v) { return (v || '').replace(/\D/g, ''); }
+  document.querySelectorAll('[data-qty]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      F.quantity.value = a.getAttribute('data-qty');
+      updateSum();
+    });
+  });
+
+  form.addEventListener('input', function () {
+    if (!startedTracked) { startedTracked = true; track('form_start', { form: 'order' }); }
+  });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -386,40 +745,118 @@
       name: F.name.value.trim(),
       phone: F.phone.value.trim(),
       area: F.area.value.trim(),
-      quantity: F.quantity.value.trim(),
+      quantity: F.quantity.value,
       when: F.when.value.trim(),
+      notes: F.notes.value.trim(),
       website: F.website.value,
       elapsedMs: Date.now() - startedAt
     };
-
     F.name.setAttribute('aria-invalid', data.name ? 'false' : 'true');
-    var digits = phoneDigits(data.phone);
-    var phoneOk = digits.length >= 10 && digits.length <= 14;
-    F.phone.setAttribute('aria-invalid', phoneOk ? 'false' : 'true');
-    if (!data.name || !phoneOk) {
-      setStatus('Συμπληρώστε όνομα και ένα σωστό τηλέφωνο.', 'err');
+    F.phone.setAttribute('aria-invalid', phoneOk(data.phone) ? 'false' : 'true');
+    if (!data.name || !phoneOk(data.phone)) {
+      setStatus(status, 'Συμπληρώστε ονοματεπώνυμο και ένα σωστό τηλέφωνο.', 'err');
       (data.name ? F.phone : F.name).focus();
       return;
     }
-
     button.disabled = true;
-    setStatus('Αποστολή…');
-    fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
-    }).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (body) {
-        if (!r.ok) throw new Error(body.error || 'send_failed');
-      });
-    }).then(function () {
+    setStatus(status, 'Αποστολή…');
+    postJSON('/api/contact', data).then(function () {
       form.reset();
-      setStatus('Ευχαριστώ! Θα σας καλέσω σύντομα.', 'ok');
+      updateSum();
+      setStatus(status, 'Σας ευχαριστούμε! Λάβαμε το αίτημά σας και θα επικοινωνήσουμε μαζί σας για την επιβεβαίωση της παραγγελίας.', 'ok');
+      track('generate_lead', { quantity: data.quantity });
     }).catch(function () {
-      setStatus('Κάτι πήγε στραβά. Καλέστε με στο 697 599 5497.', 'err');
+      setStatus(status, 'Κάτι πήγε στραβά και το αίτημα δεν στάλθηκε. Καλέστε μας στο 697 599 5497.', 'err');
     }).finally(function () {
       button.disabled = false;
     });
+  });
+})();
+
+// Αξιολογήσεις: εμφάνιση εγκεκριμένων και φόρμα υποβολής
+(function () {
+  var grid = document.getElementById('review-grid');
+  var wrap = document.getElementById('reviews-list-wrap');
+
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function render(list) {
+    if (!list || !list.length) return;
+    grid.innerHTML = '';
+    list.forEach(function (r) {
+      var fig = el('figure', 'review');
+      var stars = el('div', 'stars', '★★★★★'.slice(0, r.rating) + '☆☆☆☆☆'.slice(0, 5 - r.rating));
+      stars.setAttribute('aria-label', r.rating + ' στα 5 αστέρια');
+      fig.appendChild(stars);
+      fig.appendChild(el('blockquote', null, r.text));
+      var cap = el('figcaption');
+      cap.appendChild(el('b', null, r.name));
+      if (r.area) cap.appendChild(document.createTextNode(' · ' + r.area));
+      fig.appendChild(cap);
+      grid.appendChild(fig);
+    });
+    wrap.hidden = false;
+  }
+  fetch('/api/reviews').then(function (r) { return r.ok ? r.json() : { reviews: [] }; })
+    .then(function (d) { render(d.reviews); }).catch(function () {});
+
+  var openBtn = document.getElementById('review-open');
+  var form = document.getElementById('review-form');
+  var status = document.getElementById('review-status');
+  var F = form.elements;
+  var openedAt = 0;
+  openBtn.addEventListener('click', function () {
+    form.hidden = false;
+    openBtn.setAttribute('aria-expanded', 'true');
+    openBtn.hidden = true;
+    openedAt = Date.now();
+    F.name.focus();
+  });
+
+  var ratingBox = document.getElementById('rating');
+  var starLabels = ratingBox.querySelectorAll('label');
+  function paintStars() {
+    var v = parseInt((form.querySelector('input[name=rating]:checked') || {}).value, 10) || 0;
+    starLabels.forEach(function (l, i) { l.classList.toggle('on', i < v); });
+  }
+  ratingBox.addEventListener('change', function () { paintStars(); ratingBox.removeAttribute('aria-invalid'); });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var checked = form.querySelector('input[name=rating]:checked');
+    var data = {
+      name: F.name.value.trim(),
+      area: F.area.value.trim(),
+      rating: checked ? parseInt(checked.value, 10) : 0,
+      text: F.text.value.trim(),
+      phone: F.phone.value.trim(),
+      consent: F.consent.checked,
+      website: F.website.value,
+      elapsedMs: Date.now() - openedAt
+    };
+    var bad = [];
+    F.name.setAttribute('aria-invalid', data.name ? 'false' : 'true'); if (!data.name) bad.push(F.name);
+    if (!data.rating) { ratingBox.setAttribute('aria-invalid', 'true'); bad.push(form.querySelector('#r5')); } else ratingBox.removeAttribute('aria-invalid');
+    var textOk = data.text.length >= 10;
+    F.text.setAttribute('aria-invalid', textOk ? 'false' : 'true'); if (!textOk) bad.push(F.text);
+    F.phone.setAttribute('aria-invalid', phoneOk(data.phone) ? 'false' : 'true'); if (!phoneOk(data.phone)) bad.push(F.phone);
+    document.getElementById('consent-label').setAttribute('aria-invalid', data.consent ? 'false' : 'true'); if (!data.consent) bad.push(F.consent);
+    if (bad.length) {
+      setStatus(status, 'Συμπληρώστε όνομα, βαθμολογία, κείμενο (τουλάχιστον 10 χαρακτήρες), τηλέφωνο και τη συγκατάθεση.', 'err');
+      bad[0].focus();
+      return;
+    }
+    var button = form.querySelector('button[type=submit]');
+    button.disabled = true;
+    setStatus(status, 'Αποστολή…');
+    postJSON('/api/reviews', data).then(function () {
+      form.reset(); paintStars();
+      setStatus(status, 'Σας ευχαριστούμε! Η αξιολόγησή σας θα εμφανιστεί μόλις την ελέγξουμε.', 'ok');
+      track('review_submit', {});
+    }).catch(function (err) {
+      setStatus(status, err.status === 429
+        ? 'Στάλθηκαν πολλές αξιολογήσεις από αυτή τη σύνδεση. Δοκιμάστε ξανά αργότερα.'
+        : 'Κάτι πήγε στραβά και η αξιολόγηση δεν στάλθηκε. Δοκιμάστε ξανά ή καλέστε μας.', 'err');
+    }).finally(function () { button.disabled = false; });
   });
 })();
 </script>
