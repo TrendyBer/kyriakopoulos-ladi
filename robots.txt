@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://kyriakopoulos-ladi.vercel.app/sitemap.xml
+Sitemap: https://www.ladikyriakopoulou.gr/sitemap.xml

@@ -20,7 +20,7 @@
 | `CONTACT_FROM_EMAIL` | προαιρετικό, μόνο όταν επιβεβαιώσεις δικό σου domain στο Resend |
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | μπαίνουν μόνες τους όταν συνδέσεις Upstash Redis (Storage) στο project |
 | `REVIEW_SECRET` | μια μεγάλη τυχαία φράση· υπογράφει τους συνδέσμους έγκρισης |
-| `SITE_URL` | προαιρετικό, π.χ. `https://kyriakopoulos-ladi.gr` όταν πάρεις domain |
+| `SITE_URL` | `https://www.ladikyriakopoulou.gr` |
 
 ## Πώς δουλεύουν οι αξιολογήσεις
 1. Ο πελάτης γράφει όνομα, περιοχή, βαθμό και κείμενο. Δεν ζητείται τηλέφωνο.

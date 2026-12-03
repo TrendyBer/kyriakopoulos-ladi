@@ -111,6 +111,6 @@ export function verify(id, token) {
 export function siteUrl(req) {
   if (process.env.SITE_URL) return process.env.SITE_URL.replace(/\/+$/, '');
   const h = (req && req.headers) || {};
-  const host = h['x-forwarded-host'] || h.host || 'kyriakopoulos-ladi.vercel.app';
+  const host = h['x-forwarded-host'] || h.host || 'www.ladikyriakopoulou.gr';
   return `https://${String(host).split(',')[0].trim()}`;
 }
