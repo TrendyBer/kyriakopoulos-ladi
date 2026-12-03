@@ -15,7 +15,7 @@ function mockRes() {
 }
 
 const good = {
-  name: 'Μαρία', area: 'Χαλάνδρι', phone: '6912345678', rating: 5,
+  name: 'Μαρία', area: 'Χαλάνδρι', rating: 5,
   text: 'Πολύ ωραίο λάδι, πράσινο και πικάντικο.', consent: true, website: '', elapsedMs: 9000,
 };
 
@@ -79,9 +79,9 @@ test('νέα αξιολόγηση: αποθηκεύεται σε αναμονή,
 });
 
 test('λάθος στοιχεία → 400 με τα πεδία, τίποτα δεν αποθηκεύεται', async () => {
-  const res = await post({ ...good, name: '', phone: '12', rating: 9, text: 'λίγο', consent: false });
+  const res = await post({ ...good, name: '', rating: 9, text: 'λίγο', consent: false });
   assert.equal(res.statusCode, 400);
-  assert.deepEqual(res.body.fields, ['name', 'phone', 'rating', 'text', 'consent']);
+  assert.deepEqual(res.body.fields, ['name', 'rating', 'text', 'consent']);
   assert.equal(pendingIds().length, 0);
   assert.equal(emails.length, 0);
 });
@@ -99,7 +99,7 @@ test('όριο 5 υποβολών την ώρα ανά IP', async () => {
   assert.equal((await post(good, { 'x-forwarded-for': '9.9.9.9' })).statusCode, 200);
 });
 
-test('ροή έγκρισης: GET δείχνει κουμπιά χωρίς να αλλάζει τίποτα, POST approve δημοσιεύει χωρίς τηλέφωνο', async () => {
+test('ροή έγκρισης: GET δείχνει κουμπιά χωρίς να αλλάζει τίποτα, POST approve δημοσιεύει', async () => {
   await post(good);
   const [id] = pendingIds();
   const t = sign(id);
@@ -122,8 +122,7 @@ test('ροή έγκρισης: GET δείχνει κουμπιά χωρίς να
   const r = list.body.reviews[0];
   assert.equal(r.name, 'Μαρία');
   assert.equal(r.rating, 5);
-  assert.equal(r.phone, undefined, 'το τηλέφωνο δεν βγαίνει ποτέ δημόσια');
-  assert.ok(!JSON.stringify(hashes[KEYS.approved].get(id)).includes('6912345678'));
+  assert.deepEqual(Object.keys(r).sort(), ['area', 'createdAt', 'id', 'name', 'rating', 'text']);
 
   const rm = mockRes();
   await admin({ method: 'POST', query: {}, body: { id, t, action: 'remove' } }, rm);
@@ -174,6 +173,12 @@ test('ούτε αποθήκευση ούτε email → σφάλμα για να 
   delete process.env.RESEND_API_KEY;
   const res = await quiet(() => post(good));
   assert.equal(res.statusCode, 500);
+});
+
+test('δεν χρειάζεται τηλέφωνο', async () => {
+  const res = await post(good);
+  assert.equal(res.statusCode, 200);
+  assert.ok(!('phone' in good));
 });
 
 test('HTML στο κείμενο γίνεται escape στο email', () => {

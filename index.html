@@ -495,7 +495,7 @@ function showPhoto(img) { img.parentNode.hidden = false; img.closest('.product-p
         <h2 id="reviews-title">Τι λένε όσοι μας εμπιστεύτηκαν</h2>
       </div>
       <div class="review-grid" id="review-grid"></div>
-      <p class="review-note">Δημοσιεύουμε αξιολογήσεις μόνο από πελάτες μας, αφού επιβεβαιώσουμε την αγορά με βάση το τηλέφωνο της παραγγελίας.</p>
+      <p class="review-note">Διαβάζουμε κάθε αξιολόγηση πριν τη δημοσιεύσουμε και ελέγχουμε από το όνομα και την περιοχή ότι προέρχεται από πελάτη μας.</p>
     </div>
 
     <div class="review-invite">
@@ -525,9 +525,6 @@ function showPhoto(img) { img.parentNode.hidden = false; img.closest('.product-p
       </fieldset>
       <label class="full">Η αξιολόγησή σας
         <textarea name="text" required minlength="10" maxlength="800" placeholder="Γεύση, ποιότητα, εξυπηρέτηση, παράδοση…"></textarea>
-      </label>
-      <label class="full">Τηλέφωνο της παραγγελίας <small>δεν δημοσιεύεται, μόνο για να επιβεβαιώσουμε ότι είστε πελάτης μας</small>
-        <input type="tel" name="phone" autocomplete="tel" inputmode="tel" required maxlength="20">
       </label>
       <label class="full check" id="consent-label">
         <input type="checkbox" name="consent" required>
@@ -828,7 +825,6 @@ function postJSON(url, data) {
       area: F.area.value.trim(),
       rating: checked ? parseInt(checked.value, 10) : 0,
       text: F.text.value.trim(),
-      phone: F.phone.value.trim(),
       consent: F.consent.checked,
       website: F.website.value,
       elapsedMs: Date.now() - openedAt
@@ -838,10 +834,9 @@ function postJSON(url, data) {
     if (!data.rating) { ratingBox.setAttribute('aria-invalid', 'true'); bad.push(form.querySelector('#r5')); } else ratingBox.removeAttribute('aria-invalid');
     var textOk = data.text.length >= 10;
     F.text.setAttribute('aria-invalid', textOk ? 'false' : 'true'); if (!textOk) bad.push(F.text);
-    F.phone.setAttribute('aria-invalid', phoneOk(data.phone) ? 'false' : 'true'); if (!phoneOk(data.phone)) bad.push(F.phone);
     document.getElementById('consent-label').setAttribute('aria-invalid', data.consent ? 'false' : 'true'); if (!data.consent) bad.push(F.consent);
     if (bad.length) {
-      setStatus(status, 'Συμπληρώστε όνομα, βαθμολογία, κείμενο (τουλάχιστον 10 χαρακτήρες), τηλέφωνο και τη συγκατάθεση.', 'err');
+      setStatus(status, 'Συμπληρώστε όνομα, βαθμολογία, κείμενο (τουλάχιστον 10 χαρακτήρες) και τη συγκατάθεση.', 'err');
       bad[0].focus();
       return;
     }

@@ -8,7 +8,7 @@
 
 import { randomUUID } from 'node:crypto';
 import {
-  clean, cleanLine, escapeHtml, parseBody, looksLikeBot, phoneDigits,
+  clean, cleanLine, escapeHtml, parseBody, looksLikeBot,
   sendEmail, storeConfigured, redis, sign, siteUrl,
 } from '../lib/shared.js';
 
@@ -19,7 +19,7 @@ export const KEYS = {
 };
 const PENDING_TTL = 60 * 60 * 24 * 30; // 30 ημέρες
 const RATE_LIMIT = 5;                   // υποβολές ανά ώρα ανά IP
-const MAX = { name: 60, area: 60, phone: 20, text: 800 };
+const MAX = { name: 60, area: 60, text: 800 };
 
 export function validateReview(body) {
   const b = body && typeof body === 'object' ? body : {};
@@ -28,21 +28,18 @@ export function validateReview(body) {
   const data = {
     name: cleanLine(b.name, MAX.name),
     area: cleanLine(b.area, MAX.area),
-    phone: cleanLine(b.phone, MAX.phone),
     text: clean(b.text, MAX.text).replace(/\n{3,}/g, '\n\n'),
     rating: Number.isFinite(rating) && rating >= 1 && rating <= 5 ? rating : 0,
   };
   const errors = [];
   if (!data.name) errors.push('name');
-  const digits = phoneDigits(data.phone);
-  if (digits.length < 10 || digits.length > 14) errors.push('phone');
   if (!data.rating) errors.push('rating');
   if (data.text.length < 10) errors.push('text');
   if (b.consent !== true && b.consent !== 'true' && b.consent !== 'on') errors.push('consent');
   return { data, errors, isBot };
 }
 
-// Μόνο τα στοιχεία που επιτρέπεται να φανούν στη σελίδα. Το τηλέφωνο δεν δημοσιεύεται ποτέ.
+// Μόνο τα στοιχεία που επιτρέπεται να φανούν στη σελίδα.
 export function publicReview(r) {
   return {
     id: r.id,
@@ -60,13 +57,12 @@ export function buildReviewEmail(r, links) {
   const rows = [
     ['Όνομα', r.name],
     ['Περιοχή', r.area || '—'],
-    ['Τηλέφωνο (δεν δημοσιεύεται)', r.phone],
     ['Βαθμός', `${stars(r.rating)} (${r.rating}/5)`],
     ['Κείμενο', r.text],
   ];
   const subject = `Νέα αξιολόγηση ${stars(r.rating)} από ${r.name}${r.area ? ` (${r.area})` : ''}`;
   const howto = links
-    ? `Έλεγξε ότι το τηλέφωνο ανήκει σε πελάτη σου και μετά άνοιξε: ${links.review}`
+    ? `Έλεγξε από το όνομα και την περιοχή ότι είναι πελάτης σου και μετά άνοιξε: ${links.review}`
     : 'Η αποθήκευση αξιολογήσεων δεν έχει ρυθμιστεί ακόμη στο Vercel, οπότε δεν μπορεί να δημοσιευτεί από εδώ.';
   const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n') + '\n\n' + howto;
   const html =
@@ -75,7 +71,7 @@ export function buildReviewEmail(r, links) {
     rows.map(([k, v]) => `<tr><td valign="top"><b>${escapeHtml(k)}</b></td><td style="white-space:pre-line">${escapeHtml(v)}</td></tr>`).join('') +
     '</table>' +
     (links
-      ? '<p style="font-family:Arial,sans-serif;font-size:15px">Έλεγξε ότι το τηλέφωνο ανήκει σε πελάτη σου πριν τη δημοσιεύσεις.</p>' +
+      ? '<p style="font-family:Arial,sans-serif;font-size:15px">Έλεγξε από το όνομα και την περιοχή ότι είναι πελάτης σου πριν τη δημοσιεύσεις.</p>' +
         `<p><a href="${escapeHtml(links.review)}" style="display:inline-block;background:#2F3B1F;color:#F6F1E4;padding:12px 22px;border-radius:999px;font-family:Arial,sans-serif;font-weight:bold;text-decoration:none">Άνοιγμα για Δημοσίευση ή Απόρριψη</a></p>`
       : `<p style="font-family:Arial,sans-serif;font-size:15px">${escapeHtml(howto)}</p>`);
   return { subject, text, html };
