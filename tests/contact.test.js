@@ -86,6 +86,19 @@ test('Resend failure → 502', async () => {
   assert.equal(res.statusCode, 502);
 });
 
+test('notes and order total are included in the email', async () => {
+  const res = mockRes();
+  await handler({ method: 'POST', body: { ...good, notes: 'Κουδούνι: Παπαδόπουλος' } }, res);
+  const sent = JSON.parse(calls[0].opts.body);
+  assert.match(sent.text, /Σχόλια: Κουδούνι: Παπαδόπουλος/);
+  assert.match(sent.text, /Σύνολο: 2 × 5 λίτρα = 10 λίτρα · 60 € · δωρεάν παράδοση/);
+});
+
+test('one can → delivery by arrangement in the total', () => {
+  const { data } = validate({ ...good, quantity: '1' });
+  assert.match(buildEmail(data).text, /30 € · παράδοση κατόπιν συνεννόησης/);
+});
+
 test('HTML in fields is escaped; quantity out of range dropped', () => {
   const { data } = validate({ ...good, name: '<script>x</script>', quantity: '999' });
   assert.equal(data.quantity, '');
