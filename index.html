@@ -186,6 +186,9 @@ function showPhoto(img) { img.parentNode.hidden = false; img.closest('.product-p
   .review-invite{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;background:var(--cream-2);border:1px dashed #C9BC98;border-radius:8px;padding:22px 24px}
   .review-invite h3{font-size:26px}
   .review-invite p{margin:4px 0 0;color:var(--muted)}
+  .invite-actions{display:flex;flex-wrap:wrap;gap:10px}
+  .google-ask{background:var(--cream);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+  .google-ask p{margin:0 0 12px;color:var(--ink)}
   form.review-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px;background:var(--cream-2);border:1px solid var(--line);border-radius:8px;padding:24px}
   .review-form label{display:flex;flex-direction:column;gap:6px;font-weight:500}
   .review-form .full{grid-column:1/-1}
@@ -286,7 +289,7 @@ function showPhoto(img) { img.parentNode.hidden = false; img.closest('.product-p
     form.contact-form,form.review-form{grid-template-columns:1fr}
     form.review-form{padding:18px}
     .big-phone{font-size:32px}
-    .review-invite .btn{width:100%}
+    .review-invite .btn,.invite-actions,.google-ask .btn{width:100%}
   }
 </style>
 </head>
@@ -513,7 +516,10 @@ function showPhoto(img) { img.parentNode.hidden = false; img.closest('.product-p
         <h3>Αγοράσατε το λάδι μας;</h3>
         <p>Πείτε μας πώς σας φάνηκε. Η γνώμη σας βοηθά και άλλες οικογένειες να μας γνωρίσουν.</p>
       </div>
-      <button class="btn btn-line" type="button" id="review-open" aria-controls="review-form" aria-expanded="false">Γράψτε αξιολόγηση</button>
+      <div class="invite-actions">
+        <button class="btn btn-line" type="button" id="review-open" aria-controls="review-form" aria-expanded="false">Γράψτε αξιολόγηση εδώ</button>
+        <a class="btn btn-line" href="https://g.page/r/CdMVnFS4izSlEBM/review" target="_blank" rel="noopener" data-track="click_google_review" data-place="invite">Αξιολογήστε μας στη Google ↗</a>
+      </div>
     </div>
 
     <form class="review-form" id="review-form" novalidate hidden>
@@ -545,6 +551,10 @@ function showPhoto(img) { img.parentNode.hidden = false; img.closest('.product-p
       </div>
       <button class="btn btn-solid full" type="submit">Αποστολή αξιολόγησης</button>
       <p class="form-status full" id="review-status" role="status" aria-live="polite"></p>
+      <div class="google-ask full" id="google-ask" hidden>
+        <p>Θα μας βοηθούσατε πολύ αν γράφατε την ίδια αξιολόγηση και στη Google. Έτσι μας βρίσκουν πιο εύκολα και άλλες οικογένειες.</p>
+        <a class="btn btn-solid" href="https://g.page/r/CdMVnFS4izSlEBM/review" target="_blank" rel="noopener" data-track="click_google_review" data-place="after_submit">Γράψτε τη και στη Google ↗</a>
+      </div>
       <p class="full" style="margin:0;font-size:14px;color:var(--muted-2)">Η αξιολόγηση εμφανίζεται αφού την ελέγξουμε. Δείτε την <a href="/privacy.html">πολιτική απορρήτου</a>.</p>
     </form>
   </section>
@@ -860,6 +870,7 @@ function postJSON(url, data) {
     postJSON('/api/reviews', data).then(function () {
       form.reset(); paintStars();
       setStatus(status, 'Σας ευχαριστούμε! Η αξιολόγησή σας θα εμφανιστεί μόλις την ελέγξουμε.', 'ok');
+      document.getElementById('google-ask').hidden = false;
       track('review_submit', {});
     }).catch(function (err) {
       setStatus(status, err.status === 429
