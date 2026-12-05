@@ -331,7 +331,6 @@ function showPhoto(img) { img.parentNode.hidden = false; img.closest('.product-p
         <a href="viber://chat?number=%2B306975995497" data-track="click_viber">Μήνυμα στο Viber</a>
       </div>
     </div>
-    <!-- Μόλις ανεβάσεις τη φωτογραφία /foto-doxeio.jpg, μπαίνει αυτόματα εδώ στη θέση του βίντεο. -->
     <video class="hero-media" id="hero-video" src="/video-xorafi.mp4" poster="/video-poster.webp" width="720" height="1280" autoplay muted loop playsinline preload="auto" aria-label="Ο παραγωγός φροντίζει νεαρό ελαιόδεντρο την ώρα που ανατέλλει ο ήλιος"></video>
   </section>
 
@@ -674,17 +673,8 @@ document.addEventListener('click', function (e) {
 });
 
 (function () {
+  // Στην πρώτη οθόνη μένει το βίντεο του χωραφιού. Οι φωτογραφίες του λαδιού είναι στην ενότητα του προϊόντος.
   var video = document.getElementById('hero-video');
-  var probe = new Image();
-  probe.onload = function () {
-    var img = document.createElement('img');
-    img.className = 'hero-media';
-    img.src = probe.src;
-    img.alt = 'Το αγουρέλαιο Κυριακόπουλου στο δοχείο των 5 λίτρων';
-    img.width = probe.naturalWidth; img.height = probe.naturalHeight;
-    video.replaceWith(img);
-  };
-  probe.src = '/foto-doxeio.jpg';
   if (video && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     video.removeAttribute('autoplay'); video.pause();
   }
